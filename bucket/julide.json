@@ -4,12 +4,21 @@
   "homepage": "https://github.com/Julideorg/JulIde",
   "license": "MIT",
   "notes": [
-    "julIDE runs in portable mode: settings, plugins, cache and the WebView2 profile",
-    "are kept in '$persist_dir\\julide-data'.",
+    "This build has no portable mode: julIDE keeps its data in your user profile, not in the Scoop folder:",
+    "  settings, plugin grants, workspace trust: %APPDATA%\\julide (window state: %APPDATA%\\com.ofek.julide)",
+    "  plugins: %USERPROFILE%\\.julide\\plugins",
+    "  marketplace cache: %LOCALAPPDATA%\\julide\\marketplace",
+    "  WebView2 profile: %LOCALAPPDATA%\\com.ofek.julide\\EBWebView",
     "Git tokens stay in Windows Credential Manager, and Julia itself (plus ~/.julia) is not managed here.",
-    "Requires the Microsoft Edge WebView2 runtime (bundled with Windows 11 and current Windows 10).",
-    "The in-app updater is disabled for the portable build; update with 'scoop update julide'."
+    "The WebView2 runtime is not bundled: it must already be installed (Windows 11 and current Windows 10",
+    "ship it), or install it with 'scoop install extras/webview2'.",
+    "The in-app updater is disabled only when julide.exe runs outside the folders julIDE treats as installs",
+    "(Program Files and %LOCALAPPDATA%); the default Scoop folder (~\\scoop) is outside them.",
+    "Update with 'scoop update julide'."
   ],
+  "suggest": {
+    "WebView2 Runtime": "extras/webview2"
+  },
   "architecture": {
     "64bit": {
       "url": "https://github.com/Julideorg/JulIde/releases/download/v0.6.1/julide_0.6.1_x64-portable.exe#/julide.exe",
@@ -18,7 +27,6 @@
   },
   "bin": "julide.exe",
   "shortcuts": [["julide.exe", "julIDE"]],
-  "persist": "julide-data",
   "checkver": {
     "github": "https://github.com/Julideorg/JulIde"
   },
