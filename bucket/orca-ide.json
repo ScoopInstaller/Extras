@@ -7,12 +7,15 @@
         "64bit": {
             "url": "https://github.com/stablyai/orca/releases/download/v1.4.284/orca-windows-setup.exe#/dl.7z",
             "hash": "sha512:230db84916c0b3e6f7cc0ab84ac4be3e3c7cc37c803207fcfb2274723639a4ffc31f7a8885ec5e9ad891f30e9ae94b26638a49505fad8a914d73562ac67e7b23",
-            "pre_install": [
-                "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
-                "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\", \"$dir\\*.nsi\" -Recurse"
-            ]
+            "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\""
+        },
+        "arm64": {
+            "url": "https://github.com/stablyai/orca/releases/download/v1.4.284/orca-windows-setup-arm64.exe#/dl.7z",
+            "hash": "sha512:bb2618a952c939217aad738a7eec2b1d08795de1ad7b622517dab2dbb314b9cae46372fe3e4d35414c2035d10d954d4374db53aa0e8f805902bec0de342924e4",
+            "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-arm64.7z\" \"$dir\""
         }
     },
+    "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\", \"$dir\\*.nsi\" -Recurse",
     "shortcuts": [
         [
             "Orca.exe",
@@ -25,12 +28,19 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/stablyai/orca/releases/download/v$version/orca-windows-setup.exe#/dl.7z"
+                "url": "https://github.com/stablyai/orca/releases/download/v$version/orca-windows-setup.exe#/dl.7z",
+                "hash": {
+                    "url": "$baseurl/latest.yml",
+                    "regex": "sha512:\\s+$base64"
+                }
+            },
+            "arm64": {
+                "url": "https://github.com/stablyai/orca/releases/download/v$version/orca-windows-setup-arm64.exe#/dl.7z",
+                "hash": {
+                    "url": "$baseurl/latest-arm64.yml",
+                    "regex": "sha512:\\s+$base64"
+                }
             }
-        },
-        "hash": {
-            "url": "$baseurl/latest.yml",
-            "regex": "sha512:\\s+$base64"
         }
     }
 }
