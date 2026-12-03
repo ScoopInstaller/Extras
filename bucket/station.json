@@ -1,31 +1,35 @@
 {
-    "version": "3.3.0",
+    "version": "4.0.0",
     "description": "Open-source smart browser for busy people. A single place for all of your web applications.",
-    "homepage": "https://getstation.com/",
+    "homepage": "https://github.com/getstation/desktop-app",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/getstation/desktop-app/releases/download/v3.3.0/Station-Setup.exe#/dl.7z",
-            "hash": "sha512:0f4618b5741b8b76a1104b0d312cd4562d2f5c74262cd82ba440d3fd9c115bf638a76d0804ebf5543a9bf32191745394598e3bcdd977ac999702d235b0219b87"
+            "url": "https://github.com/getstation/desktop-app/releases/download/v4.0.0/Station-v4.0.0-win-x64.exe#/dl.7z",
+            "hash": "sha512:ff33b6e8bfbc2059da277830117cb3544bd23ef9c0745a07e040cb6abb9feadbb31a80d6e00400d2973e4063b1bddb965686bb667f1ffc523ca3f2a43f4ecfe6",
+            "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\" -Removal | Out-Null"
+        },
+        "arm64": {
+            "url": "https://github.com/getstation/desktop-app/releases/download/v4.0.0/Station-v4.0.0-win-arm64.exe#/dl.7z",
+            "hash": "sha512:7eea85df239c52e26e4fadc5b7a3f286944da52820293892a19866ab2172b83617a767381bd8d27e32dd4f9d5aa2b3ff3d98e3acae9036051483c00f888ea2d1",
+            "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-arm64.7z\" \"$dir\" -Removal | Out-Null"
         }
     },
-    "pre_install": [
-        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\" -Removal | Out-Null",
-        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*.exe\" -Force -Recurse"
-    ],
+    "post_install": "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*.exe\" -Force -Recurse",
     "shortcuts": [
         [
             "Station.exe",
             "Station"
         ]
     ],
-    "checkver": {
-        "github": "https://github.com/getstation/desktop-app"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/getstation/desktop-app/releases/download/v$version/Station-Setup.exe#/dl.7z"
+                "url": "https://github.com/getstation/desktop-app/releases/download/v$version/Station-v$version-win-x64.exe#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://github.com/getstation/desktop-app/releases/download/v$version/Station-v$version-win-arm64.exe#/dl.7z"
             }
         },
         "hash": {
