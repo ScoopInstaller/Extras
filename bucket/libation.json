@@ -1,0 +1,43 @@
+{
+    "version": "14.2.5",
+    "description": "Downloads, decrypts and manages your Audible audiobook library.",
+    "homepage": "https://getlibation.com",
+    "license": "GPL-3.0-only",
+    "notes": "Update Libation with 'scoop update libation' rather than its built-in updater.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/rmcrackan/Libation/releases/download/v14.2.5/Libation.14.2.5-windows-chardonnay-x64.zip",
+            "hash": "f1d16acb044c026c2c2f2c029ee5bd8577795e1fa89df08f0f4f5da29e76d705"
+        },
+        "arm64": {
+            "url": "https://github.com/rmcrackan/Libation/releases/download/v14.2.5/Libation.14.2.5-windows-chardonnay-arm64.zip",
+            "hash": "6429bd44691a5f196d9f627401c71eda54bd8f8eb161d9ffe9bd93ad288f02f0"
+        }
+    },
+    "pre_install": [
+        "if (!(Test-Path \"$persist_dir\\appsettings.json\")) {",
+        "    @{ LibationFiles = \"$env:USERPROFILE\\Libation\" } | ConvertTo-Json | Set-Content \"$dir\\appsettings.json\" -Encoding UTF8",
+        "}"
+    ],
+    "bin": "LibationCli.exe",
+    "shortcuts": [
+        [
+            "Libation.exe",
+            "Libation"
+        ]
+    ],
+    "persist": "appsettings.json",
+    "checkver": {
+        "github": "https://github.com/rmcrackan/Libation"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/rmcrackan/Libation/releases/download/v$version/Libation.$version-windows-chardonnay-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/rmcrackan/Libation/releases/download/v$version/Libation.$version-windows-chardonnay-arm64.zip"
+            }
+        }
+    }
+}
