@@ -1,40 +1,48 @@
 {
-    "version": "1.6.2",
-    "description": "Encrypted peer-to-peer clipboard sync between your devices",
+    "version": "2.2.0.8",
+    "description": "Cross-device clipboard synchronization",
     "homepage": "https://uniclipboard.app",
     "license": "AGPL-3.0-only",
-    "notes": "UniClipboard runs in portable mode here: your encrypted data lives in the persisted `data` folder next to the executable and is kept across updates.",
-    "suggest": {
-        "Microsoft Edge WebView2": "extras/webview2"
-    },
+    "notes": [
+        "Portable v2 data stays in the persisted data directory.",
+        "All paired devices must use v2.",
+        "Quit v1 before starting v2.",
+        "Import v1 history explicitly with `unic migrate`."
+    ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/UniClipboard/UniClipboard/releases/download/v1.6.2/UniClipboard_1.6.2_x64-portable.zip",
-            "hash": "e6452c48eef4341488fecc4065357daf3b49a86aab4cc2aabf274192b5630848"
+            "url": "https://github.com/UniClipboard/UniClipboard/releases/download/desktop%2Fv2.2.0-build.8/uniclipboard-2.2.0-build.8-windows-amd64-portable.zip",
+            "hash": "e9ce552a6ad32c4a9a51c5cd287b57abeb9f2ac79dafeae08bc119404fcd5d7c"
         },
         "arm64": {
-            "url": "https://github.com/UniClipboard/UniClipboard/releases/download/v1.6.2/UniClipboard_1.6.2_arm64-portable.zip",
-            "hash": "c50952fb8a290af6c930afa85110f9d8b11d8279de07cc5b0623ec82c51874ae"
+            "url": "https://github.com/UniClipboard/UniClipboard/releases/download/desktop%2Fv2.2.0-build.8/uniclipboard-2.2.0-build.8-windows-arm64-portable.zip",
+            "hash": "86067b938c46e37f82bab5d703140c6a63455ea1826eade366396a870623ff58"
         }
     },
-    "bin": "UniClipboard.exe",
+    "bin": [
+        "unic.exe",
+        "unicd.exe"
+    ],
     "shortcuts": [
         [
-            "UniClipboard.exe",
-            "UniClipboard"
+            "unic-desktop.exe",
+            "Unic"
         ]
     ],
     "persist": "data",
     "checkver": {
-        "github": "https://github.com/UniClipboard/UniClipboard"
+        "url": "https://api.github.com/repos/UniClipboard/UniClipboard/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "desktop/v(?<product>[\\d.]+)-build\\.(?<build>\\d+)",
+        "replace": "${product}.${build}"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/UniClipboard/UniClipboard/releases/download/v$version/UniClipboard_$version_x64-portable.zip"
+                "url": "https://github.com/UniClipboard/UniClipboard/releases/download/desktop%2Fv$matchProduct-build.$matchBuild/uniclipboard-$matchProduct-build.$matchBuild-windows-amd64-portable.zip"
             },
             "arm64": {
-                "url": "https://github.com/UniClipboard/UniClipboard/releases/download/v$version/UniClipboard_$version_arm64-portable.zip"
+                "url": "https://github.com/UniClipboard/UniClipboard/releases/download/desktop%2Fv$matchProduct-build.$matchBuild/uniclipboard-$matchProduct-build.$matchBuild-windows-arm64-portable.zip"
             }
         },
         "hash": {
