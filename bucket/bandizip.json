@@ -6,22 +6,14 @@
         "identifier": "Freeware",
         "url": "https://en.bandisoft.com/bandizip/eula/"
     },
-    "url": "https://bandisoft.app/bandizip/BANDIZIP-PORTABLE.ZIP",
-    "hash": "97e575262b2ecb0a403cb9d878c878a540a3fa03b189e1979c16f93b3bda32c9",
-    "architecture": {
-        "64bit": {
-            "pre_install": "Rename-Item \"$dir\\Bandizip.x64.exe\" 'Bandizip.exe'"
-        },
-        "32bit": {
-            "pre_install": "Rename-Item \"$dir\\Bandizip.x86.exe\" 'Bandizip.exe'"
-        }
-    },
-    "installer": {
-        "script": [
-            "Get-ChildItem \"$dir\\Bandizip.x*.exe\" | Remove-Item",
-            "if (!(Test-Path \"$persist_dir\\Bandizip.ini\")) { New-Item \"$dir\\Bandizip.ini\" | Out-Null }"
-        ]
-    },
+    "url": "https://bandisoft.app/bandizip/BANDIZIP-SETUP-STD-X64.EXE",
+    "hash": "e64f80763d4d24329d7e2f234388e9aa23e7c10409a5eaaf6f0046df3c313043",
+    "pre_install": [
+        "Expand-7zipArchive \"$dir\\$fname\" -Removal",
+        "Rename-Item \"$dir\\Bandizip.x64.exe\" 'Bandizip.exe'",
+        "Remove-Item \"$dir\\Uninstall.exe\" -ErrorAction Ignore",
+        "if (!(Test-Path \"$persist_dir\\Bandizip.ini\")) { New-Item \"$dir\\Bandizip.ini\" | Out-Null }"
+    ],
     "bin": "Bandizip.exe",
     "shortcuts": [
         [
@@ -35,6 +27,6 @@
         "regex": "v([\\d.]+)</"
     },
     "autoupdate": {
-        "url": "https://bandisoft.app/bandizip/BANDIZIP-PORTABLE.ZIP"
+        "url": "https://bandisoft.app/bandizip/BANDIZIP-SETUP-STD-X64.EXE"
     }
 }
