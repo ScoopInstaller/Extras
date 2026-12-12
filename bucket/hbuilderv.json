@@ -1,0 +1,55 @@
+{
+    "version": "5.39.2026120809",
+    "description": "DCloud next-generation IDE based on VS Code for uni-app and uni-app x development.",
+    "homepage": "https://www.dcloud.io/hbuilderv.html",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://hx.dcloud.net.cn/license"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://download1.dcloud.net.cn/hbuilderv/download/HBuilderV.5.39.2026120809.exe",
+            "hash": "ee8e466f660b12a9d6db6f029a65495b4d4666c743d15ff78b580f7d580fbbc0"
+        }
+    },
+    "innosetup": true,
+    "extract_dir": "{code_GetDestDir}",
+    "pre_install": [
+        "Rename-Item \"$dir\\{code_GetExeBasename}\" 'HBuilderV.exe'",
+        "Rename-Item \"$dir\\{code_GetVisualElementsManifest}\" 'HBuilderV.VisualElementsManifest.xml'",
+        "Rename-Item \"$dir\\bin\\{code_GetBinDirApplicationCmdFilename}\" 'hbuilderv.cmd'",
+        "Rename-Item \"$dir\\bin\\{code_GetBinDirApplicationFilename}\" 'hbuilderv'",
+        "Rename-Item \"$dir\\bin\\{code_GetBinDirCliCmdFilename}\" 'cli.cmd'",
+        "Rename-Item \"$dir\\bin\\{code_GetBinDirCliFilename}\" 'cli'",
+        "$product = \"$dir\\resources\\app\\product.json\"",
+        "$json = Get-Content $product -Raw | ConvertFrom-Json",
+        "$json.PSObject.Properties.Remove('target')",
+        "[System.IO.File]::WriteAllText($product, ($json | ConvertTo-Json -Depth 20))",
+        "foreach ($cmd in 'hbuilderv.cmd', 'cli.cmd') { $p = \"$dir\\bin\\$cmd\"; $c = (Get-Content $p -Raw) -replace '(?m)^set VSCODE_DEV=', \"set VSCODE_DEV=`r`nset `\"VSCODE_PORTABLE=%~dp0..\\data`\"\"; [System.IO.File]::WriteAllText($p, $c) }"
+    ],
+    "post_install": "if (!(Test-Path \"$persist_dir\\data\\tmp\")) { New-Item \"$persist_dir\\data\\tmp\" -ItemType Directory | Out-Null }",
+    "bin": [
+        [
+            "bin\\hbuilderv.cmd",
+            "hbuilderv"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "HBuilderV.exe",
+            "HBuilderV"
+        ]
+    ],
+    "persist": "data",
+    "checkver": {
+        "url": "https://download1.dcloud.net.cn/hbuilderv/release.json",
+        "jsonpath": "$.version"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://download1.dcloud.net.cn/hbuilderv/download/HBuilderV.$version.exe"
+            }
+        }
+    }
+}
