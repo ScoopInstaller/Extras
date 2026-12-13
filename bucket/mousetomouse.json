@@ -1,0 +1,27 @@
+{
+    "version": "1.1.4",
+    "description": "Turns the mouse cursor into a grey mouse that is chased by an orange kitten desktop pet.",
+    "homepage": "https://github.com/jiao-zhong/mouse-to-mouse",
+    "license": "Freeware",
+    "url": "https://github.com/jiao-zhong/mouse-to-mouse/releases/download/v1.1.4/MouseToMouse_Setup_1.1.4.exe",
+    "hash": "636d0c5b17f2fc395c506e15ca4362df9cd6736fa8cb19a1ead07001a37c1564",
+    "installer": {
+        "script": [
+            "$setup = Get-ChildItem -Path $dir -Filter 'MouseToMouse_Setup_*.exe' | Select-Object -First 1",
+            "if (-not $setup) { error 'Setup executable not found' }",
+            "Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$uninstaller = Join-Path $env:LOCALAPPDATA 'Programs' '鼠标变鼠器' '卸载.exe'",
+            "if (Test-Path -LiteralPath $uninstaller) { Start-Process -FilePath $uninstaller -ArgumentList '/S' -Wait }"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/jiao-zhong/mouse-to-mouse"
+    },
+    "autoupdate": {
+        "url": "https://github.com/jiao-zhong/mouse-to-mouse/releases/download/v$version/MouseToMouse_Setup_$version.exe"
+    }
+}
