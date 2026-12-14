@@ -1,0 +1,53 @@
+{
+    "version": "3.1.26",
+    "description": "MiniMax's desktop AI coding agent.",
+    "homepage": "https://code.minimax.io/",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://code.minimax.io/doc/en/terms-of-service.html"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://file.cdn.minimax.io/public/minimax-agent-prod/release/MiniMax%20Code%20Setup%203.1.26-x64.exe#/dl.7z",
+            "hash": "84aaa55316261b6f8622906c5f4d22372cbccd562db76cf030873d28ea46e5f7"
+        },
+        "arm64": {
+            "url": "https://file.cdn.minimax.io/public/minimax-agent-prod/release/MiniMax%20Code%20Setup%203.1.26-arm64.exe#/dl.7z",
+            "hash": "d13d8c47977108e2e1c2b2894cc513b41562d7ee5ea12ac8e4beef1f4908de3e"
+        }
+    },
+    "installer": {
+        "script": [
+            "Get-Item -Path \"$dir\\`$PLUGINSDIR\\app-*.7z\" | Expand-7zipArchive -DestinationPath \"$dir\"",
+            "Remove-Item -Path \"$dir\\`$*\" -Recurse -Force"
+        ]
+    },
+    "post_install": [
+        "# Disable built-in update mechanism to prevent conflicts with Scoop's update management",
+        "$yaml = \"$dir\\resources\\app-update.yml\"",
+        "$content = Get-Content -Path $yaml | Foreach-Object {",
+        "    if ($_.StartsWith('url')) { \"$($_.Replace('url', '# url')) # Disabled by Scoop\" } else { $_ }",
+        "}",
+        "Set-Content $yaml -Value $content -Encoding ascii"
+    ],
+    "shortcuts": [
+        [
+            "MiniMax Code.exe",
+            "MiniMax Code"
+        ]
+    ],
+    "checkver": {
+        "url": "https://file.cdn.minimax.io/public/minimax-agent-prod/release/latest.yml",
+        "regex": "version:\\s*([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://file.cdn.minimax.io/public/minimax-agent-prod/release/MiniMax%20Code%20Setup%20$version-x64.exe#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://file.cdn.minimax.io/public/minimax-agent-prod/release/MiniMax%20Code%20Setup%20$version-arm64.exe#/dl.7z"
+            }
+        }
+    }
+}
