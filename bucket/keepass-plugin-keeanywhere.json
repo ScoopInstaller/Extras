@@ -9,9 +9,10 @@
     "hash": "48f2d074c9280eda083b58afbad9011fd33ad5a29d2cab861f63334b76b3af1c",
     "installer": {
         "script": [
-            "if (Get-Process KeePass -ErrorAction Ignore) { abort 'KeePass is running. Close it and try again.' }",
             "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
-            "Remove-Item \"$plugins\\KeeAnywhere.plgx\" -Force -ErrorAction Ignore",
+            "# the DLLs of a loaded plugin are locked; a missing folder (e.g. update from the PLGX) can be installed while KeePass is running",
+            "if ((Test-Path \"$plugins\\KeeAnywhere\") -and (Get-Process KeePass -ErrorAction Ignore)) { abort 'KeePass is running. Close it and try again.' }",
+            "if (Test-Path \"$plugins\\KeeAnywhere.plgx\") { Remove-Item \"$plugins\\KeeAnywhere.plgx\" -Force -ErrorAction Stop }",
             "if (Test-Path \"$plugins\\KeeAnywhere\") { Remove-Item \"$plugins\\KeeAnywhere\" -Recurse -Force -ErrorAction Stop }",
             "New-Item \"$plugins\\KeeAnywhere\" -ItemType Directory -ErrorAction Stop | Out-Null",
             "Copy-Item \"$dir\\*\" \"$plugins\\KeeAnywhere\" -Recurse -Force -ErrorAction Stop"
@@ -19,9 +20,11 @@
     },
     "uninstaller": {
         "script": [
-            "if (Get-Process KeePass -ErrorAction Ignore) { abort 'KeePass is running. Close it and try again.' }",
             "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
-            "if (Test-Path \"$plugins\\KeeAnywhere\") { Remove-Item \"$plugins\\KeeAnywhere\" -Recurse -Force -ErrorAction Stop }"
+            "if (Test-Path \"$plugins\\KeeAnywhere\") {",
+            "    if (Get-Process KeePass -ErrorAction Ignore) { abort 'KeePass is running. Close it and try again.' }",
+            "    Remove-Item \"$plugins\\KeeAnywhere\" -Recurse -Force -ErrorAction Stop",
+            "}"
         ]
     },
     "checkver": "github",
