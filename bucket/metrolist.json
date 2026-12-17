@@ -1,0 +1,44 @@
+{
+    "version": "14.1.0",
+    "description": "A YouTube Music client for desktop",
+    "homepage": "https://github.com/MetrolistGroup/Metrolist",
+    "license": "GPL-3.0-only",
+    "suggest": {
+        "Microsoft Edge WebView2": "extras/webview2"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.1.0/Metrolist-Desktop-windows.zip",
+            "hash": "836e9d11451da98c27f74394ac0cc3ee2dfed1640c73b39d483e2cd5e892ecc2"
+        },
+        "arm64": {
+            "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.1.0/metrolist-desktop-windows-arm64-14.1.0.zip",
+            "hash": "fafdeacbf914f8422e3daf938b9df5986f6736220178de0e1cb834b19babbbd1"
+        }
+    },
+    "pre_install": "if ((Test-Path \"$dir\\.metrolist\") -and !((Get-Item \"$dir\\.metrolist\").LinkType)) { Remove-Item -Recurse -Force \"$dir\\.metrolist\" }",
+    "persist": ".metrolist",
+    "post_install": "if (!(Test-Path \"$dir\\portable.txt\")) { New-Item -ItemType File -Path \"$dir\\portable.txt\" -Force | Out-Null }",
+    "shortcuts": [
+        [
+            "Metrolist.exe",
+            "Metrolist"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/MetrolistGroup/Metrolist"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v$version/Metrolist-Desktop-windows.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v$version/metrolist-desktop-windows-arm64-$version.zip"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v$version/SHA256SUMS"
+        }
+    }
+}
