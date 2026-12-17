@@ -17,7 +17,25 @@
         }
     },
     "pre_install": "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Force -Recurse -ErrorAction Ignore",
-    "post_install": "Set-Content -Path \"$dir\\openidea.properties\" -Value '# Portable mode: keep OpenIDEA user data beside openidea.exe (Scoop persists the \"data\" folder across upgrades)', 'OPENIDEA_CONFIG_DIR=data', 'OPENIDEA_DATA_DIR=data', 'OPENIDEA_LOCAL_DATA_DIR=data' -Encoding ASCII",
+    "post_install": [
+        "# One-time migration: copy legacy %APPDATA% / %LOCALAPPDATA% data into the portable data folder before enabling portable mode",
+        "$dataRoot = Join-Path $dir 'data'",
+        "$dest = Join-Path $dataRoot 'ai.l0ng.openidea'",
+        "$marker = Join-Path $dataRoot '.migrated-from-appdata'",
+        "$hasData = (Test-Path -LiteralPath $dest) -and [bool](Get-ChildItem -LiteralPath $dest -Force -ErrorAction SilentlyContinue | Select-Object -First 1)",
+        "if (-not (Test-Path -LiteralPath $marker) -and -not $hasData) {",
+        "    $legacyDirs = @((Join-Path $env:APPDATA 'ai.l0ng.openidea'), (Join-Path $env:LOCALAPPDATA 'ai.l0ng.openidea')) | Where-Object { Test-Path -LiteralPath $_ -PathType Container }",
+        "    foreach ($legacyDir in $legacyDirs) {",
+        "        New-Item -ItemType Directory -Path $dest -Force | Out-Null",
+        "        robocopy $legacyDir $dest /E /R:1 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null",
+        "        if ($LASTEXITCODE -ge 8) { Write-Warning \"OpenIDEA: robocopy exited with $LASTEXITCODE while migrating $legacyDir\" }",
+        "        $global:LASTEXITCODE = 0",
+        "    }",
+        "    New-Item -ItemType Directory -Path $dataRoot -Force | Out-Null",
+        "    New-Item -ItemType File -Path $marker -Force | Out-Null",
+        "}",
+        "Set-Content -Path (Join-Path $dir 'openidea.properties') -Value '# Portable mode: keep OpenIDEA user data beside openidea.exe (Scoop persists the \"data\" folder across upgrades)', 'OPENIDEA_CONFIG_DIR=data', 'OPENIDEA_DATA_DIR=data', 'OPENIDEA_LOCAL_DATA_DIR=data' -Encoding ASCII"
+    ],
     "bin": "openidea.exe",
     "shortcuts": [
         [
