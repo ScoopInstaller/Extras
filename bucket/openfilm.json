@@ -15,10 +15,13 @@
     },
     "installer": {
         "script": [
-            "Get-Item -Path \"$dir\\`$PLUGINSDIR\\app-64.7z\" | Expand-7zipArchive -DestinationPath \"$dir\"",
+            "# OpenFilm 0.5.7+ embeds its single app.7z under a custom NSIS variable dir instead of $PLUGINSDIR\\app-64.7z",
+            "$pkg = @(Get-ChildItem -Path \"$dir\" -Filter '*.7z' -Recurse -File)",
+            "if ($pkg.Count -ne 1) { throw \"Expected 1 embedded .7z payload in installer, found $($pkg.Count).\" }",
+            "Expand-7zipArchive -Path $pkg[0].FullName -DestinationPath \"$dir\"",
             "# electron-updater would install a second copy outside Scoop, so remove its feed",
             "Remove-Item -Path \"$dir\\resources\\app-update.yml\" -Force -ErrorAction Ignore",
-            "Remove-Item -Path \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\", \"$dir\\uninstallerIcon.ico\" -Recurse -Force -ErrorAction Ignore"
+            "Remove-Item -Path \"$dir\\`$PLUGINSDIR\", \"$dir\\`$_*\", \"$dir\\`$0\", \"$dir\\Uninstall OpenFilm.exe\", \"$dir\\uninstallerIcon.ico\" -Recurse -Force -ErrorAction Ignore"
         ]
     },
     "shortcuts": [
