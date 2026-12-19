@@ -24,10 +24,10 @@
     ],
     "persist": "res\\conf",
     "post_install": [
-        "Get-ChildItem \"$dir\\res\\share\\batch\\Windows\\Windows 11 mini context menu\\*.reg\" | ForEach-Object {",
-        "    $content = Get-Content $_.FullName",
-        "    $content = $content -replace '\"C:\\\\\\\\Program Files\\\\\\\\PeaZip', \"\"\"$dir\"\"\"",
-        "    Set-Content $_.FullName $content -Encoding Unicode",
+        "Get-ChildItem -LiteralPath \"$dir\\res\\share\\batch\\Windows\\Windows 11 mini context menu\" -Filter '*.reg' | ForEach-Object {",
+        "    $content = Get-Content -LiteralPath $_.FullName -Raw",
+        "    $content = $content.Replace('C:\\\\Program Files\\\\PeaZip', $dir.Replace('\\', '\\\\'))",
+        "    Set-Content -LiteralPath $_.FullName -Value $content -Encoding Unicode -NoNewline",
         "}"
     ],
     "checkver": {
