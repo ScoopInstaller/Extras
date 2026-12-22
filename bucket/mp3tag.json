@@ -25,19 +25,19 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://download.mp3tag.de/mp3tag-v3.37.2-x64-setup.exe#/dl.7z",
+            "url": "https://download.mp3tag.de/mp3tag-v3.37.2-x64-setup.exe",
             "hash": "66071d4230620d924e83935491b9880f0e34241549e16061030184bba8704db1"
         },
         "32bit": {
-            "url": "https://download.mp3tag.de/mp3tag-v3.37.2-setup.exe#/dl.7z",
+            "url": "https://download.mp3tag.de/mp3tag-v3.37.2-setup.exe",
             "hash": "25634ff90b7fea928da4893d33cdb82b99f686a02460414411ba2beba312b229"
         }
     },
     "pre_install": [
+        "Expand-7zipArchive -Path \"$dir\\$fname\" -DestinationPath \"$dir\" -Switches '-xr!$* -xr!Mp3tagUninst*' -Removal",
         "'mp3tag.cfg', 'data\\columns.ini' | ForEach-Object {",
         "    if (!(Test-Path \"$persist_dir\\$_\")) { New-Item \"$dir\\$_\" | Out-Null }",
         "}",
-        "Remove-Item \"$dir\\`$*\", \"$dir\\Mp3tagUninst*\" -Recurse",
         "if (!(Test-Path \"$persist_dir\\data\\usrfields.ini\")) {",
         "    Start-Process \"$dir\\mp3tag.exe\" -Verb Open -WindowStyle Minimized; Start-Sleep -Seconds 3; Stop-Process -Name 'mp3tag'",
         "}",
@@ -69,10 +69,10 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://download.mp3tag.de/mp3tag-v$version-x64-setup.exe#/dl.7z"
+                "url": "https://download.mp3tag.de/mp3tag-v$version-x64-setup.exe"
             },
             "32bit": {
-                "url": "https://download.mp3tag.de/mp3tag-v$version-setup.exe#/dl.7z"
+                "url": "https://download.mp3tag.de/mp3tag-v$version-setup.exe"
             }
         }
     }
