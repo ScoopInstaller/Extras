@@ -1,32 +1,30 @@
 {
-    "version": "4.4.0",
+    "version": "5.0.2",
     "description": "A privacy-focused note-taking application",
     "homepage": "https://beavernotes.com/",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "pre_install": "Expand-7zipArchive -Path \"$dir\\`$PLUGINSDIR\\app-64.7z\" -DestinationPath \"$dir\""
+            "url": "https://github.com/Beaver-Notes/Beaver-Notes/releases/download/v5.0.2/Beaver.Notes-5.0.2-portable-windows-x64.zip",
+            "hash": "7b3e8e4d30c76bf91e14a994497a6565aae41819d1a412c073104890e802c84d"
         },
         "arm64": {
-            "pre_install": "Expand-7zipArchive -Path \"$dir\\`$PLUGINSDIR\\app-arm64.7z\" -DestinationPath \"$dir\""
+            "url": "https://github.com/Beaver-Notes/Beaver-Notes/releases/download/v5.0.2/Beaver.Notes-5.0.2-portable-windows-arm64.zip",
+            "hash": "7fdc04c2b4f988a50500c1cda183cf259bd873e9331fb9f4f2161ba2309ae6d5"
         }
     },
-    "url": "https://github.com/Beaver-Notes/Beaver-Notes/releases/download/4.4.0/Beaver-Notes-4.4.0-portable.exe#/dl.7z",
-    "hash": "40cf1132a38a1c89c7290301cd5838afe74eb6b4764dd151838bf0b830347f5a",
-    "post_install": [
-        "$ScriptBlock = [scriptblock]{Remove-Item -Path \"$dir\\`$PLUGINSDIR\" -Force -Recurse}",
-        "Try {$ScriptBlock.Invoke()} Catch {Start-Sleep -Milliseconds 50; $ScriptBlock.Invoke()}"
-    ],
     "shortcuts": [
         [
-            "Beaver Notes.exe",
+            "beaver-notes.exe",
             "Beaver Notes"
         ]
     ],
     "post_uninstall": [
         "if ($purge) {",
         "    $Directories = [string[]](",
-        "        ('{0}\\Beaver-notes' -f $env:APPDATA)",
+        "        ('{0}\\Beaver-notes' -f $env:APPDATA),",
+        "        ('{0}\\com.beavernotes.beaver-notes' -f $env:APPDATA),",
+        "        ('{0}\\com.beavernotes.beaver-notes' -f $env:LOCALAPPDATA)",
         "    )",
         "    $Directories.ForEach{",
         "        if ([System.IO.Directory]::Exists($_)) {",
@@ -39,6 +37,13 @@
         "github": "https://github.com/Beaver-Notes/Beaver-Notes"
     },
     "autoupdate": {
-        "url": "https://github.com/Beaver-Notes/Beaver-Notes/releases/download/$version/Beaver-Notes-$version-portable.exe#/dl.7z"
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Beaver-Notes/Beaver-Notes/releases/download/v$version/Beaver.Notes-$version-portable-windows-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/Beaver-Notes/Beaver-Notes/releases/download/v$version/Beaver.Notes-$version-portable-windows-arm64.zip"
+            }
+        }
     }
 }
