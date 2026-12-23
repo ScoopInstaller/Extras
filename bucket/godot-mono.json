@@ -1,0 +1,80 @@
+{
+    "##": "Using homepage for checkver to avoid out-of-order versioning on GitHub (e.g., 4.6.1 -> 4.5.2).",
+    "version": "4.8",
+    "description": "A feature-packed, cross-platform game engine to create 2D and 3D games from a unified interface.",
+    "homepage": "https://godotengine.org/",
+    "license": "MIT",
+    "suggest": {
+        ".NET SDK": [
+            "dotnet-sdk",
+            "versions/dotnet-sdk-lts",
+            "versions/dotnet8-sdk",
+            "versions/dotnet9-sdk",
+            "versions/dotnet10-sdk"
+        ]
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_mono_win64.zip",
+            "hash": "sha512:949d5e8cb5c6e59d6c62ba925e41eb944500a11f5bf3f1959bfc6adf7b416b61229814de9a9ab6f834f40db6324c7a7dd76c16bdd631a7829d1e128c234fca79",
+            "extract_dir": "Godot_v4.8-stable_mono_win64"
+        },
+        "32bit": {
+            "url": "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_mono_win32.zip",
+            "hash": "sha512:2046fbffc3826378df0d6768e723224e12d27b569a6cb618ee2049513c4834c102a847701e2cf4ba479c485e77a17bdf913093d6a1794de734aab37dd6c98e71",
+            "extract_dir": "Godot_v4.8-stable_mono_win32"
+        },
+        "arm64": {
+            "url": "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_mono_windows_arm64.zip",
+            "hash": "sha512:71bb009ba201e60c0a8aebfd100cffdb2ed3dd9bd14e3329892455d1a03f6042564599f7a0ff9e21366e8b1920c746447c847f543a223209350f4a4055575237",
+            "extract_dir": "Godot_v4.8-stable_mono_windows_arm64"
+        }
+    },
+    "pre_install": [
+        "Get-Item \"$dir\\Godot_*_console.exe\" | Rename-Item -NewName 'godot-mono.console.exe'",
+        "Get-Item \"$dir\\Godot_*.exe\" | Rename-Item -NewName 'godot-mono.exe'",
+        "if (!(Test-Path \"$persist_dir\\editor_data\") -and (Test-Path \"$env:AppData\\Godot\")) {",
+        "    info '[Portable Mode]: Copying user data from \"$env:AppData\\Godot\"'",
+        "    warn '\"godot\" and \"godot-mono\" now use separate persistent settings and project stores'",
+        "    ensure \"$persist_dir\\editor_data\" | Out-Null",
+        "    Copy-Item -Path \"$env:AppData\\Godot\\*\" -Destination \"$persist_dir\\editor_data\" -Recurse -Force",
+        "}",
+        "New-Item -Force -Path \"$dir\" -Name '._sc_' -ItemType File | Out-Null"
+    ],
+    "bin": [
+        [
+            "godot-mono.console.exe",
+            "godot-mono"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "godot-mono.exe",
+            "Godot Engine (Mono)"
+        ]
+    ],
+    "persist": "editor_data",
+    "checkver": {
+        "url": "https://godotengine.org",
+        "regex": "Download Latest.*?>([\\d.]+)<"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/godotengine/godot/releases/download/$version-stable/Godot_v$version-stable_mono_win64.zip",
+                "extract_dir": "Godot_v$version-stable_mono_win64"
+            },
+            "32bit": {
+                "url": "https://github.com/godotengine/godot/releases/download/$version-stable/Godot_v$version-stable_mono_win32.zip",
+                "extract_dir": "Godot_v$version-stable_mono_win32"
+            },
+            "arm64": {
+                "url": "https://github.com/godotengine/godot/releases/download/$version-stable/Godot_v$version-stable_mono_windows_arm64.zip",
+                "extract_dir": "Godot_v$version-stable_mono_windows_arm64"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA512-SUMS.txt"
+        }
+    }
+}

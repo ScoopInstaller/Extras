@@ -1,0 +1,57 @@
+{
+    "version": "2.0.10.898",
+    "description": "Device drivers installer and updater",
+    "homepage": "https://www.glenn.delahoy.com/snappy-driver-installer-origin/",
+    "license": "GPL-3.0-or-later",
+    "url": "https://www.glenn.delahoy.com/downloads/sdio/SDIO_2.0.10.898.zip",
+    "hash": "a1b8a52c453be538457b9d3b74deefc5eda22943e8b19c62a610e60ac8cef6b1",
+    "architecture": {
+        "32bit": {
+            "pre_install": [
+                "Remove-Item \"$dir\\SDIO_x64_*exe\"",
+                "Move-Item \"$dir\\SDIO_*.exe\" \"$dir\\SDIO.exe\""
+            ]
+        },
+        "64bit": {
+            "pre_install": [
+                "Move-Item \"$dir\\SDIO_x64_*.exe\" \"$dir\\SDIO.exe\"",
+                "Remove-Item \"$dir\\SDIO_*exe\""
+            ]
+        }
+    },
+    "installer": {
+        "script": [
+            "if ((Test-Path \"$persist_dir\\sdi.cfg\") -and (-not (Test-Path \"$persist_dir\\sdio.cfg\"))) { Move-Item \"$persist_dir\\sdi.cfg\" \"$persist_dir\\sdio.cfg\" | Out-Null }",
+            "if (-not (Test-Path \"$persist_dir\\sdio.cfg\")) { New-Item \"$dir\\sdio.cfg\" | Out-Null }"
+        ]
+    },
+    "bin": [
+        "SDIO.exe",
+        [
+            "del_old_driverpacks.bat",
+            "SDIO_del_old_driverpacks.bat"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "SDIO.exe",
+            "Snappy Driver Installer Origin"
+        ]
+    ],
+    "persist": [
+        "drivers",
+        "indexes",
+        "logs",
+        "scripts",
+        "update",
+        "sdio.cfg"
+    ],
+    "checkver": {
+        "url": "https://www.glenn.delahoy.com/snappy-driver-installer-origin/",
+        "regex": "SDIO_([\\d.]+)\\.zip"
+    },
+    "autoupdate": {
+        "url": "https://www.glenn.delahoy.com/downloads/sdio/SDIO_$version.zip",
+        "extract_dir": "SDIO_$version"
+    }
+}

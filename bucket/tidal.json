@@ -1,0 +1,31 @@
+{
+    "version": "2.49.0",
+    "description": "A music streaming service that offers music with high fidelity sound quality",
+    "homepage": "https://tidal.com/",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://tidal.com/terms"
+    },
+    "url": "https://download.tidal.com/desktop/TIDALSetup.exe#/dl.7z",
+    "hash": "ff9ee574c3f6ac13ddb5b54a3e399f72fb9d54c31a06acb0435d022b317fff64",
+    "pre_install": "Expand-7zipArchive \"$dir\\TIDAL-*-full.nupkg\" -ExtractDir 'lib\\net45' -Removal",
+    "shortcuts": [
+        [
+            "TIDAL.exe",
+            "TIDAL"
+        ]
+    ],
+    "checkver": {
+        "script": [
+            "$dl_url = 'https://download.tidal.com/desktop/TIDALSetup.exe'",
+            "$dl = cache_path 'Tidal' 'unknown' $dl_url",
+            "Invoke-WebRequest $dl_url -OutFile $dl",
+            "$ver = (Get-Item $dl).VersionInfo.ProductVersion",
+            "Write-Output $ver"
+        ],
+        "regex": "([\\d.]+)"
+    },
+    "autoupdate": {
+        "url": "https://download.tidal.com/desktop/TIDALSetup.exe#/dl.7z"
+    }
+}

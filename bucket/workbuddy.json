@@ -1,0 +1,44 @@
+{
+    "version": "5.12.5.46571376",
+    "description": "A full-scenario AI workbench from Tencent.",
+    "homepage": "https://www.workbuddy.ai",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://www.workbuddy.ai/document/term"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://codebuddy-1328495429.cos.accelerate.myqcloud.com/workbuddy/saas/win32-x64-user/WorkBuddy-win32-x64-user-5.12.5.46571376-fa32a818.exe#/dl.7z",
+            "hash": "db76c937ebd6d61f133d9b620e1105111e32d9bbe83b975b47eb7d4eee91b6f7"
+        }
+    },
+    "installer": {
+        "script": [
+            "Get-Item \"$dir\\`$PLUGINSDIR\\app*.7z\" | Select-Object -First 1 | Expand-7zipArchive -DestinationPath $dir",
+            "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Force -Recurse -ErrorAction Ignore"
+        ]
+    },
+    "post_install": [
+        "# WorkBuddy's launcher rejects paths containing reparse points (such as Scoop's 'current' junction) and requires an activation record in the real version directory",
+        "if (!(Test-Path \"$original_dir\\activation.record\")) {",
+        "    $versionDir = Get-ChildItem \"$original_dir\\versions\" -Directory | Select-Object -First 1",
+        "    $p = Start-Process -FilePath \"$original_dir\\WorkBuddyAI.exe\" -ArgumentList @('--wb-activation-initialize', $versionDir.Name) -Wait -PassThru",
+        "    if ($p.ExitCode -ne 0) { abort \"WorkBuddyAI launcher initialization failed (exit code $($p.ExitCode))\" }",
+        "}",
+        "startmenu_shortcut \"$original_dir\\WorkBuddyAI.exe\" 'WorkBuddyAI' $null $null $global"
+    ],
+    "post_uninstall": [
+        "Remove-Item \"$(shortcut_folder $global)\\WorkBuddyAI.lnk\" -Force -ErrorAction Ignore"
+    ],
+    "checkver": {
+        "url": "https://www.workbuddy.ai/v2/update?platform=workbuddy-win32-x64-user",
+        "regex": "WorkBuddy-win32-x64-user-(?<version>\\d+(?:\\.\\d+)+)-(?<sha>[0-9a-f]+).exe"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://codebuddy-1328495429.cos.accelerate.myqcloud.com/workbuddy/saas/win32-x64-user/WorkBuddy-win32-x64-user-$version-$matchSha.exe#/dl.7z"
+            }
+        }
+    }
+}

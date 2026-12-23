@@ -1,0 +1,43 @@
+{
+    "version": "2.7.2",
+    "description": "A full-featured download manager.",
+    "homepage": "https://motrix.app",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/agalwood/Motrix/releases/download/v2.7.2/Motrix-2.7.2-win.zip",
+            "hash": "42d84bf839b3be70b23336ecd17aeb9723833d0e999a76ba693793df0a160911"
+        },
+        "arm64": {
+            "url": "https://github.com/agalwood/Motrix/releases/download/v2.7.2/Motrix-2.7.2-win-arm64.zip",
+            "hash": "d30366544e832e757a12aed26d6a94a5687c4517753cc72fbd4c24834fa5a5b3"
+        }
+    },
+    "post_install": [
+        "# Disable built-in update mechanism to prevent conflicts with Scoop's update management",
+        "$yaml = \"$dir\\resources\\app-update.yml\"",
+        "$content = Get-Content -Path $yaml | Foreach-Object {",
+        "    if ($_.StartsWith('url')) { \"$($_.Replace('url', '# url')) # Disabled by Scoop\" } else { $_ }",
+        "}",
+        "Set-Content $yaml -Value $content -Encoding ascii"
+    ],
+    "shortcuts": [
+        [
+            "Motrix.exe",
+            "Motrix"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/agalwood/Motrix"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/agalwood/Motrix/releases/download/v$version/Motrix-$version-win.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/agalwood/Motrix/releases/download/v$version/Motrix-$version-win-arm64.zip"
+            }
+        }
+    }
+}

@@ -1,0 +1,57 @@
+{
+    "version": "8.12.7",
+    "description": "The Next-Gen Collaboration Suite",
+    "homepage": "https://www.larksuite.com/",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://www.larksuite.com/en_us/user-terms-of-service"
+    },
+    "notes": "Runtime data are stored in '%APPDATA%\\LarkInternational', and are not persisted by Scoop.",
+    "architecture": {
+        "32bit": {
+            "url": "https://sf16-sg.larksuitecdn.com/obj/lark-version-sg/3cb1ebef/Lark-win32_ia32-8.12.7-signed.exe#/dl.7z",
+            "hash": "md5:7f25d18ead6a0e137fc62baef6f41153"
+        },
+        "64bit": {
+            "url": "https://sf16-sg.larksuitecdn.com/obj/lark-version-sg/83839139/Lark-win32_x64-8.12.7-signed.exe#/dl.7z",
+            "hash": "md5:db3876322197abeff5f3e34aed4201a0"
+        }
+    },
+    "extract_to": "app",
+    "shortcuts": [
+        [
+            "app/Lark.exe",
+            "Lark"
+        ]
+    ],
+    "checkver": {
+        "url": "https://www.larksuite.com/api/downloads",
+        "script": [
+            "$page -match '(?<arch64>[0-9a-f]+)/Lark-win32_x64-(?<version>[\\d.]+)-signed\\.exe'",
+            "$version = $Matches.version",
+            "$arch64 = $Matches.arch64",
+            "$page -match '(?<arch32>[0-9a-f]+)/Lark-win32_ia32-(?<version>[\\d.]+)-signed\\.exe'",
+            "$arch32 = $Matches.arch32",
+            "Write-Output \"$version $arch64 $arch32\""
+        ],
+        "regex": "(?<version>[\\d.]+) (?<arch64>[0-9a-f]+) (?<arch32>[0-9a-f]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "32bit": {
+                "url": "https://sf16-sg.larksuitecdn.com/obj/lark-version-sg/$matchArch32/Lark-win32_ia32-$version-signed.exe#/dl.7z",
+                "hash": {
+                    "url": "https://www.larksuite.com/api/downloads",
+                    "jsonpath": "$.versions.Windows.hash"
+                }
+            },
+            "64bit": {
+                "url": "https://sf16-sg.larksuitecdn.com/obj/lark-version-sg/$matchArch64/Lark-win32_x64-$version-signed.exe#/dl.7z",
+                "hash": {
+                    "url": "https://www.larksuite.com/api/downloads",
+                    "jsonpath": "$.versions.Windows_x64.hash"
+                }
+            }
+        }
+    }
+}

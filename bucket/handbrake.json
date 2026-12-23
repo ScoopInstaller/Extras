@@ -1,0 +1,52 @@
+{
+    "version": "1.12.0",
+    "description": "A tool for converting video from nearly any format to a selection of modern, widely supported codecs.",
+    "homepage": "https://handbrake.fr",
+    "license": "GPL-2.0-only",
+    "suggest": {
+        ".NET Desktop Runtime 10.0": "versions/windowsdesktop-runtime-10.0"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-x86_64-Win_GUI.zip",
+            "hash": "435b2ade519e2229fc1cc2268c8440578b4324d7d1a9ab3caf29749719a95c9f"
+        }
+    },
+    "extract_dir": "HandBrake",
+    "installer": {
+        "script": [
+            "if (!(Test-Path \"$persist_dir\\portable.ini\")) {",
+            "    if (!(Test-Path \"$persist_dir\\storage\") -And (Test-Path \"$env:APPDATA\\HandBrake\")) {",
+            "        New-Item \"$persist_dir\" -ItemType Directory -ErrorAction SilentlyContinue | Out-Null",
+            "        Move-Item -Path \"$env:APPDATA\\HandBrake\" -Destination \"$persist_dir\\storage\" -Force",
+            "    }",
+            "    Copy-Item \"$dir\\portable.ini.template\" \"$dir\\portable.ini\" -Force",
+            "}"
+        ]
+    },
+    "persist": [
+        "portable.ini",
+        "storage",
+        "tmp"
+    ],
+    "shortcuts": [
+        [
+            "HandBrake.exe",
+            "HandBrake"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/HandBrake/HandBrake"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/HandBrake/HandBrake/releases/download/$version/HandBrake-$version-x86_64-Win_GUI.zip"
+            }
+        },
+        "hash": {
+            "url": "https://handbrake.fr/rotation.php?file=$basename",
+            "regex": "<td>$sha256</td>"
+        }
+    }
+}

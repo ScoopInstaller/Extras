@@ -1,0 +1,56 @@
+{
+    "version": "4.0.2",
+    "description": "An easy-to-use, multi-track audio editor and recorder",
+    "homepage": "https://www.audacityteam.org",
+    "license": {
+        "identifier": "GPL-2.0-or-later|GPL-3.0-only|CC-BY-3.0",
+        "url": "https://github.com/audacity/audacity/blob/master/LICENSE.txt"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-win-4.0.2-x86_64.7z",
+            "hash": "6f375602254672b4f0db959e8b1e6fd46a97462aeab85b7ff21e1e9d9a54c5b3"
+        },
+        "arm64": {
+            "url": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-win-4.0.2-arm64.7z",
+            "hash": "2408c78a2784216af610afd3cd7ce70c6acc107ab08d2e7a5ab744ff4a4d40ae"
+        }
+    },
+    "pre_install": "Get-ChildItem \"$dir\\Audacity-*\" -Directory | ForEach-Object { movedir $_.FullName $dir }",
+    "bin": [
+        [
+            "bin\\Audacity4.exe",
+            "audacity"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "bin\\Audacity4.exe",
+            "Audacity"
+        ]
+    ],
+    "persist": [
+        [
+            "bin\\Portable Settings",
+            "Portable Settings"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/audacity/audacity",
+        "regex": "Audacity-([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/audacity/audacity/releases/download/Audacity-$version/audacity-win-$version-x86_64.7z"
+            },
+            "arm64": {
+                "url": "https://github.com/audacity/audacity/releases/download/Audacity-$version/audacity-win-$version-arm64.7z"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/CHECKSUMS.txt",
+            "regex": "$basename.*?$sha256"
+        }
+    }
+}

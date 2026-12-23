@@ -1,0 +1,61 @@
+{
+    "version": "150.7871.289-r350",
+    "description": "Chromium fork for Windows XP/2003 and up",
+    "homepage": "https://win32subsystem.live/supermium/",
+    "license": {
+        "identifier": "BSD-3-Clause",
+        "url": "https://github.com/win32ss/supermium/blob/main/LICENSE"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/win32ss/supermium/releases/download/v150-r350/supermium_150_64_setup_win10_11.exe#/dl.zip",
+            "hash": "256cd927dd30cc0be22204efca3473005e295c3c38143163d29038935bfcd584"
+        },
+        "32bit": {
+            "url": "https://github.com/win32ss/supermium/releases/download/v150-r350/supermium_150_32_setup.exe#/dl.zip",
+            "hash": "16b16956326ea3f6d7494f2b2a3bb5b50ae686cd39d4029151b9d7208b4b70a7"
+        }
+    },
+    "extract_dir": "Supermium",
+    "post_install": [
+        "if (-not (Test-Path \"$dir\\User Data\\*\") -and (Test-Path \"$env:LocalAppData\\Supermium\\User Data\")) {",
+        "    info '[Portable Mode]: Copying user data...'",
+        "    Copy-Item -Path \"$env:LocalAppData\\Supermium\\User Data\\*\" -Destination \"$dir\\User Data\" -Force -Recurse",
+        "    Remove-Item -Path \"$env:LocalAppData\\Supermium\" -Recurse -Force -ErrorAction SilentlyContinue",
+        "}"
+    ],
+    "bin": [
+        [
+            "chrome.exe",
+            "supermium",
+            "--user-data-dir=\"$dir\\User Data\""
+        ]
+    ],
+    "shortcuts": [
+        [
+            "chrome.exe",
+            "Supermium",
+            "--user-data-dir=\"$dir\\User Data\""
+        ]
+    ],
+    "env_set": {
+        "CHROME_EXECUTABLE": "$dir\\chrome.exe"
+    },
+    "persist": "User Data",
+    "checkver": {
+        "github": "https://api.github.com/repos/win32ss/supermium/releases/latest",
+        "jsonpath": "$..['tag_name', 'name']",
+        "regex": "(?i)\"(?<tag>v?[\\d]+(?<suffix>-[^\"]+)?)\",\"[^\"]+?(?<prefix>[\\d.]+)",
+        "replace": "${prefix}${suffix}"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/win32ss/supermium/releases/download/$matchTag/supermium_$majorVersion_64_setup_win10_11.exe#/dl.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/win32ss/supermium/releases/download/$matchTag/supermium_$majorVersion_32_setup.exe#/dl.zip"
+            }
+        }
+    }
+}

@@ -1,0 +1,42 @@
+{
+    "version": "3.203.0",
+    "description": "A safe place for your notes, thoughts, and life's work.",
+    "homepage": "https://standardnotes.org/",
+    "license": "AGPL-3.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/standardnotes/app/releases/download/@standardnotes/desktop@3.203.0/standard-notes-3.203.0-win-x64.exe#/dl.7z",
+            "hash": "sha512:7df73335e99e70998f9802a3550c0e8bbd02d9a08970579a66b6e88b1bcd30b261e41ada1d19cfb08b98f3f05e3a1ed49d0c8aa0c1c3d02ae9afa9c292320489"
+        },
+        "32bit": {
+            "url": "https://github.com/standardnotes/app/releases/download/@standardnotes/desktop@3.203.0/standard-notes-3.203.0-win-ia32.exe#/dl.7z",
+            "hash": "sha512:669bb3a1b07edf5742ae7f66e301e4882a67d7daf6f3c1dc6c446105cbe7c30a93e430e2a956ce4b50da77aece4a7a2951954567cfcabe53c15edd54a671935b"
+        }
+    },
+    "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-$($architecture.Substring(0,2)).7z\" \"$dir\"",
+    "post_install": "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Recurse",
+    "shortcuts": [
+        [
+            "Standard Notes.exe",
+            "Standard Notes"
+        ]
+    ],
+    "checkver": {
+        "github": "https://api.github.com/repos/standardnotes/app/releases/latest",
+        "regex": "@standardnotes/desktop@([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/standardnotes/app/releases/download/@standardnotes/desktop@$version/standard-notes-$version-win-x64.exe#/dl.7z"
+            },
+            "32bit": {
+                "url": "https://github.com/standardnotes/app/releases/download/@standardnotes/desktop@$version/standard-notes-$version-win-ia32.exe#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/latest.yml",
+            "regex": "(?is)$basename.*?$base64"
+        }
+    }
+}

@@ -1,0 +1,38 @@
+{
+    "version": "3.27.3",
+    "description": "Bridge app that allows to users to use their preferred desktop mail client (e.g. Microsoft Outlook, Apple Mail, Mozilla Thunderbird), while benefiting from Proton Mail’s end-to-end encryption.",
+    "homepage": "https://proton.me/mail/bridge",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ProtonMail/proton-bridge/releases/download/v3.27.3/Bridge-Installer.exe#/dl.exe",
+            "hash": "da6d867781aefca6605ea7e9f3944447fd1ac3ee5db429a982b47b283b719990"
+        }
+    },
+    "pre_install": [
+        "Invoke-ExternalCommand \"$dir\\dl.exe\" -ArgumentList ('/extract') | Out-Null",
+        "Expand-MsiArchive \"$dir\\Bridge-Installer.msi\" \"$dir\" | Out-Null",
+        "if (get_config USE_LESSMSI $false) {",
+        "    Move-Item \"$dir\\APPDIR\\*\" \"$dir\\\"",
+        "    Remove-Item \"$dir\\APPDIR\"",
+        "}",
+        "Remove-Item \"$dir\\dl.exe\", \"$dir\\Bridge-Installer.msi\", \"$dir\\Bridge-Installer.aiui\", \"$dir\\Bridge-Installer*.cab\" -Force -Recurse"
+    ],
+    "pre_uninstall": "Stop-Process -Name 'proton-bridge' -ErrorAction SilentlyContinue",
+    "shortcuts": [
+        [
+            "proton-bridge.exe",
+            "ProtonMail Bridge"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/ProtonMail/proton-bridge"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ProtonMail/proton-bridge/releases/download/v$version/Bridge-Installer.exe#/dl.exe"
+            }
+        }
+    }
+}

@@ -1,0 +1,51 @@
+{
+    "version": "1.12.4",
+    "description": "Photo viewer, image resizer & batch converter",
+    "homepage": "https://www.xnview.com/en/xnview-mp/",
+    "license": "Freeware|Proprietary",
+    "architecture": {
+        "64bit": {
+            "url": "https://download.xnview.com/versions/XnView_MP/XnView_MP-1.12.4-win-x64.zip",
+            "hash": "7f9f9500433c1bacba1c9eb127c52de69a14c3bee606d02563df8a48901df6c7"
+        }
+    },
+    "extract_dir": "XnViewMP",
+    "pre_install": [
+        "# --- If xnview.ini exists as a folder, then remove it ---",
+        "if (Test-Path \"$persist_dir\\xnview.ini\" -PathType Container) {",
+        "    Remove-Item \"$persist_dir\\xnview.ini\" -Force -Recurse",
+        "}",
+        "if (!(Test-Path \"$persist_dir\\xnview.ini\")) {",
+        "   New-Item \"$dir\\xnview.ini\" -ItemType File | Out-Null",
+        "}"
+    ],
+    "uninstaller": {
+        "script": [
+            "# Manually copy because Xnview overwrites hardlink with a regular file, which breaks persist",
+            "if ((Test-Path \"$dir\\xnview.ini\") -and !(Get-Item \"$dir\\xnview.ini\").LinkType -and (Test-Path $persist_dir)) { Copy-Item \"$dir\\xnview.ini\" $persist_dir -Force }"
+        ]
+    },
+    "bin": "xnviewmp.exe",
+    "shortcuts": [
+        [
+            "xnviewmp.exe",
+            "XnViewMP"
+        ]
+    ],
+    "persist": "xnview.ini",
+    "checkver": {
+        "url": "https://download.xnview.com/versions/XnView_MP/",
+        "regex": "XnView_MP-([\\d.]+)-win-x64\\.zip"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://download.xnview.com/versions/XnView_MP/XnView_MP-$version-win-x64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/XnView_MP-CHECKSUMS.txt",
+            "regex": "$sha256\\s+$basename"
+        }
+    }
+}

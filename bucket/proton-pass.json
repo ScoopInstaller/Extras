@@ -1,0 +1,40 @@
+{
+    "version": "1.46.0",
+    "description": "Free password manager with identity protection by Proton.",
+    "homepage": "https://proton.me/pass",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://proton.me/download/pass/windows/ProtonPass_1.46.0.msix#/dl.zip",
+            "hash": "7deeb77b6d056386e25551e1717c5910d002ade9804c2f77d873b9504fdfe4aa"
+        }
+    },
+    "extract_dir": "app",
+    "post_install": [
+        "# MSIX stores names as OPC/AppX percent-encoded UTF-8 (e.g. %40 -> @); decode to the real name.",
+        "# Children are renamed before their parents to ensure each item's path is still valid when it's renamed.",
+        "Get-ChildItem -LiteralPath $dir -Recurse | Sort-Object { $_.FullName.Length } -Descending | ForEach-Object {",
+        "    $decodedName = [uri]::UnescapeDataString($_.Name)",
+        "    if ($decodedName -ne $_.Name) {",
+        "        Rename-Item -LiteralPath $_.FullName -NewName $decodedName",
+        "    }",
+        "}"
+    ],
+    "shortcuts": [
+        [
+            "ProtonPass.exe",
+            "Proton\\Proton Pass"
+        ]
+    ],
+    "checkver": {
+        "url": "https://proton.me/download/pass/windows/version.json",
+        "jsonpath": "$.Releases[?(@.CategoryName == 'Stable')].Version"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://proton.me/download/pass/windows/ProtonPass_$version.msix#/dl.zip"
+            }
+        }
+    }
+}

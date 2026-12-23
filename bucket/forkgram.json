@@ -1,0 +1,54 @@
+{
+    "version": "7.5.3",
+    "description": "Fork of Telegram Desktop with quality-of-life enhancements.",
+    "homepage": "https://t.me/forkgram",
+    "license": {
+        "identifier": "GPL-3.0-openssl-exception",
+        "url": "https://github.com/forkgram/tdesktop/blob/dev/LICENSE"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/forkgram/tdesktop/releases/download/v7.5.3/Telegram.zip",
+            "hash": "e625cf2f8ac2817e5f5def610970df39da496ebd1d8033449f1c46e9ce956b5c"
+        },
+        "32bit": {
+            "url": "https://github.com/forkgram/tdesktop/releases/download/v7.5.3/Telegram_x86.zip",
+            "hash": "5b746217ef84f1ee24af9064b2b6bb867f49a3e8db7f60d3cf3ad5aea4b91771"
+        }
+    },
+    "pre_install": [
+        "if (Test-Path \"$dir\\Telegram\\Telegram.exe\") {",
+        "    Get-ChildItem \"$dir\\Telegram\" | Move-Item -Destination \"$dir\\\" -Force",
+        "    Remove-Item \"$dir\\Telegram\" -Recurse -Force",
+        "}",
+        "if (Test-Path \"$persist_dir\\log.txt\") { Copy-Item \"$persist_dir\\log.txt\" \"$dir\\\" }"
+    ],
+    "pre_uninstall": "if (Test-Path \"$dir\\log.txt\") { Copy-Item \"$dir\\log.txt\" \"$persist_dir\\\" }",
+    "bin": [
+        "Telegram.exe",
+        [
+            "Telegram.exe",
+            "Forkgram"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Telegram.exe",
+            "Forkgram"
+        ]
+    ],
+    "persist": "tdata",
+    "checkver": {
+        "github": "https://github.com/forkgram/tdesktop"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/forkgram/tdesktop/releases/download/v$version/Telegram.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/forkgram/tdesktop/releases/download/v$version/Telegram_x86.zip"
+            }
+        }
+    }
+}

@@ -1,0 +1,53 @@
+{
+    "version": "2026.10.1",
+    "description": "Halloy is an open-source IRC client written in Rust, with the iced GUI library.",
+    "homepage": "https://halloy.chat/",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/squidowl/halloy/releases/download/2026.10.1/halloy-installer.exe",
+            "hash": "d0061a1e4253d2cc6e0fa62cf43bf5c9b9303f84426aaa7d3ea4099c6bb48c98"
+        }
+    },
+    "innosetup": true,
+    "installer": {
+        "script": [
+            "if (!(Test-Path \"$persist_dir\\config.toml\")) {",
+            "    $configContent = '# Halloy config.",
+            "# For a complete list of available options,",
+            "# please visit https://halloy.chat/configuration",
+            "[servers.liberachat]",
+            "    nickname = \"halloy8765\"",
+            "    server = \"irc.libera.chat\"",
+            "    channels = [\"#halloy\"]'",
+            "    Set-Content \"$dir\\config.toml\" $configContent -Encoding ASCII -Force",
+            "    if (Test-Path \"$env:AppData\\halloy\") {",
+            "        Copy-Item \"$env:AppData\\halloy\\*\" \"$dir\" -Recurse -Exclude '*config.toml' -ErrorAction SilentlyContinue",
+            "    }",
+            "} else { Move-Item \"$persist_dir\\*\" \"$dir\" -Include '*.log', '*.gz', '*.toml' -ErrorAction SilentlyContinue}"
+        ]
+    },
+    "uninstaller": {
+        "script": "Move-Item \"$dir\\*\" \"$persist_dir\" -Include '*.log', '*.gz', '*.toml' -ErrorAction SilentlyContinue"
+    },
+    "persist": [
+        "themes",
+        "history"
+    ],
+    "shortcuts": [
+        [
+            "halloy.exe",
+            "Halloy"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/squidowl/halloy"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/squidowl/halloy/releases/download/$version/halloy-installer.exe"
+            }
+        }
+    }
+}

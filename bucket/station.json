@@ -1,0 +1,40 @@
+{
+    "version": "4.1.0",
+    "description": "Open-source smart browser for busy people. A single place for all of your web applications.",
+    "homepage": "https://github.com/getstation/desktop-app",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/getstation/desktop-app/releases/download/v4.1.0/Station-v4.1.0-win-x64.exe#/dl.7z",
+            "hash": "sha512:0201623764f6d38face215ad16b973705a56a48a84a376b8bd4313c2496cd5cebe4c490a2757d4a2a543596629d4c37e84ac16bde193a457d121d8057f8f954e",
+            "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\" -Removal | Out-Null"
+        },
+        "arm64": {
+            "url": "https://github.com/getstation/desktop-app/releases/download/v4.1.0/Station-v4.1.0-win-arm64.exe#/dl.7z",
+            "hash": "sha512:854d543827d06a0ad36a9d3b5341e4cf69cae093b46471246dc0948589af6b84a1fdc4a15824a00346b88a4826779395e83a6801e3760d90dbaa5c5445aa4393",
+            "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-arm64.7z\" \"$dir\" -Removal | Out-Null"
+        }
+    },
+    "post_install": "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*.exe\" -Force -Recurse",
+    "shortcuts": [
+        [
+            "Station.exe",
+            "Station"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/getstation/desktop-app/releases/download/v$version/Station-v$version-win-x64.exe#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://github.com/getstation/desktop-app/releases/download/v$version/Station-v$version-win-arm64.exe#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/latest.yml",
+            "regex": "(?sm)$basename.*?$base64"
+        }
+    }
+}

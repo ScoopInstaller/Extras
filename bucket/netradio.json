@@ -1,0 +1,42 @@
+{
+    "version": "2.6.2",
+    "description": "Plays internet radio streams and manages your favorite stations.",
+    "homepage": "https://www.netradio.info/app/",
+    "license": "Freeware",
+    "suggest": {
+        ".NET Desktop Runtime 8.0": "versions/windowsdesktop-runtime-8.0"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://www.netradio.info/?sdm_process_download=1&download_id=212#/NetRadioSetup.exe",
+            "hash": "e3fba7d47ca9f417f74474efe91e6addb59e7b27fed4374b771e42676e68b68f"
+        }
+    },
+    "innosetup": true,
+    "pre_install": [
+        "if (!(Test-Path \"$persist_dir\\NetRadio.xml\")) {",
+        "    Add-Content \"$dir\\NetRadio.xml\" '<NetRadio></NetRadio>' -Encoding Ascii",
+        "}"
+    ],
+    "shortcuts": [
+        [
+            "NetRadio.exe",
+            "NetRadio"
+        ]
+    ],
+    "persist": "NetRadio.xml",
+    "checkver": {
+        "regex": "sdm_download_version_value\">\\s*(?<version>[\\d.]+).*?download_id=(?<id>\\d+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://www.netradio.info/?sdm_process_download=1&download_id=$matchId#/NetRadioSetup.exe",
+                "hash": {
+                    "url": "https://www.netradio.info/app/",
+                    "regex": "SHA-256:\\s*$sha256"
+                }
+            }
+        }
+    }
+}

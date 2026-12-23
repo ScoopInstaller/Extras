@@ -1,0 +1,53 @@
+{
+    "version": "5.1.15.0",
+    "description": "Graphical GREP tool to search across text files, Word and Excel documents, PDFs and archives",
+    "homepage": "https://dngrep.github.io/",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.1.15.0/dnGREP.5.1.15.x64.msi",
+            "hash": "980b17d5bcea2dfb045325116daac7df832d23187c4b9b24073b4742a5c132f6",
+            "extract_dir": "PFiles64\\dnGrep"
+        },
+        "32bit": {
+            "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.1.15.0/dnGREP.5.1.15.x86.msi",
+            "hash": "4f24e4b5e84dab022e85aa4ec20d421bb0207e1bb48414ea2d94209c81236a53",
+            "extract_dir": "PFiles\\dnGrep"
+        },
+        "arm64": {
+            "url": "https://github.com/dnGrep/dnGrep/releases/download/v5.1.15.0/dnGREP.5.1.15.ARM64.msi",
+            "hash": "90bbf8a3ba019eca8ca2b7edb2ea3a866b2913f886aff0cf26550d6067641ea4",
+            "extract_dir": "PFiles64\\dnGrep"
+        }
+    },
+    "pre_install": [
+        "$cont = '<?xml version=\"1.0\" encoding=\"utf-8\"?><dictionary version=\"2\"></dictionary>'",
+        "if (!(Test-Path \"$persist_dir\\dnGREP.Settings.dat\")) { Set-Content \"$dir\\dnGREP.Settings.dat\" $cont -Encoding 'ascii' }",
+        "Copy-Item \"$persist_dir\\Themes\\*\" \"$dir\\Themes\" -ErrorAction 'SilentlyContinue' -Recurse"
+    ],
+    "bin": "dnGREP.exe",
+    "shortcuts": [
+        [
+            "dnGREP.exe",
+            "dnGREP"
+        ]
+    ],
+    "persist": "dnGREP.Settings.dat",
+    "pre_uninstall": "Copy-Item \"$dir\\Themes\\*\" \"$persist_dir\\Themes\" -ErrorAction 'SilentlyContinue' -Recurse",
+    "checkver": {
+        "github": "https://github.com/dnGrep/dnGrep"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/dnGrep/dnGrep/releases/download/v$version/dnGREP.$matchHead.x64.msi"
+            },
+            "32bit": {
+                "url": "https://github.com/dnGrep/dnGrep/releases/download/v$version/dnGREP.$matchHead.x86.msi"
+            },
+            "arm64": {
+                "url": "https://github.com/dnGrep/dnGrep/releases/download/v$version/dnGREP.$matchHead.ARM64.msi"
+            }
+        }
+    }
+}

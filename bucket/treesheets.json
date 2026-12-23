@@ -1,0 +1,51 @@
+{
+    "version": "2.26.2",
+    "description": "A free form data organizer and a replacement for spreadsheets, mind mappers, outliners, PIMs, text editors and small databases.",
+    "homepage": "https://strlen.com/treesheets",
+    "license": "ZLIB",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/aardappel/treesheets/releases/download/v2.26.2/TreeSheets-2.26.2-winx64.zip",
+            "hash": "5079d0adc9a843bb1b102815f2779eb2a90d8357cc0e9ff3cdae4c33fdd630b7",
+            "extract_dir": "TreeSheets-2.26.2-winx64"
+        },
+        "arm64": {
+            "url": "https://github.com/aardappel/treesheets/releases/download/v2.26.2/TreeSheets-2.26.2-winarm64.zip",
+            "hash": "de5ce5b696d52fd54131ddb76b314b0e21e1b8c44c04cd4e0d3c134e2298d7ec",
+            "extract_dir": "TreeSheets-2.26.2-winarm64"
+        }
+    },
+    "pre_install": [
+        "if (Test-Path \"$persist_dir\\TreeSheets.ini\") {",
+        "    Copy-Item \"$persist_dir\\TreeSheets.ini\" \"$dir\"",
+        "}"
+    ],
+    "shortcuts": [
+        [
+            "TreeSheets.exe",
+            "TreeSheets",
+            "-p"
+        ]
+    ],
+    "pre_uninstall": [
+        "if (Test-Path \"$dir\\TreeSheets.ini\") {",
+        "    ensure \"$persist_dir\" | Out-Null",
+        "    Copy-Item \"$dir\\TreeSheets.ini\" \"$persist_dir\"",
+        "}"
+    ],
+    "checkver": {
+        "github": "https://github.com/aardappel/treesheets"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/aardappel/treesheets/releases/download/v$version/TreeSheets-$version-winx64.zip",
+                "extract_dir": "TreeSheets-$version-winx64"
+            },
+            "arm64": {
+                "url": "https://github.com/aardappel/treesheets/releases/download/v$version/TreeSheets-$version-winarm64.zip",
+                "extract_dir": "TreeSheets-$version-winarm64"
+            }
+        }
+    }
+}

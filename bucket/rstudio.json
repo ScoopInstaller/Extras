@@ -1,0 +1,51 @@
+{
+    "version": "2026.12.1-304",
+    "description": "An IDE for R with console, syntax-highlighting, editor that supports direct code execution, as well as tools for plotting, history, debugging and workspace management.",
+    "homepage": "https://posit.co/products/open-source/rstudio/",
+    "license": "AGPL-3.0-only",
+    "notes": "For 32bit, please install 'versions/rstudio11",
+    "depends": "r",
+    "architecture": {
+        "64bit": {
+            "url": "https://s3.amazonaws.com/rstudio-desktop/electron/windows/RStudio-2026.12.1-304.exe#/dl.7z",
+            "hash": "60c9e70f41ae48a4b40d6113d5e00e973f8292360856907840b1b926d203bd18",
+            "post_install": [
+                "Remove-Item \"$dir\\`$*\" -Recurse",
+                "if (!(Test-Path \"$env:Appdata\\RStudio\")) {",
+                "    New-Item \"$env:Appdata\\RStudio\" -ItemType Directory -Force | Out-Null",
+                "}",
+                "$conf = \"$env:Appdata\\RStudio\\desktop.ini\"",
+                "$rpath = \"$(appdir r $global)\\current\\bin\\x64\".Replace('\\', '/')",
+                "if (!(Test-Path $conf)) {",
+                "    @(",
+                "        '[General]'",
+                "        \"RBinDir=$rpath\"",
+                "    ) | Add-Content -Path $conf -Encoding UTF8 -Force",
+                "}"
+            ]
+        }
+    },
+    "bin": "rstudio.exe",
+    "shortcuts": [
+        [
+            "rstudio.exe",
+            "RStudio"
+        ]
+    ],
+    "checkver": {
+        "url": "https://www.rstudio.com/wp-content/downloads.json",
+        "jsonpath": "$.rstudio.open_source.stable.desktop.installer.windows.basename",
+        "regex": "RStudio-([\\d.-]+).exe"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://s3.amazonaws.com/rstudio-desktop/electron/windows/RStudio-$version.exe#/dl.7z",
+                "hash": {
+                    "url": "https://www.rstudio.com/wp-content/downloads.json",
+                    "jsonpath": "$.rstudio.open_source.stable.desktop.installer.windows.sha256"
+                }
+            }
+        }
+    }
+}

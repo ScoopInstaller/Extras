@@ -1,0 +1,59 @@
+{
+    "version": "2.1.10",
+    "description": "Tray application for Syncthing",
+    "homepage": "https://github.com/Martchus/syncthingtray",
+    "license": {
+        "identifier": "GPL-2.0-only,...",
+        "url": "https://github.com/Martchus/syncthingtray/blob/master/LICENSES-windows-distribution.md"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Martchus/syncthingtray/releases/download/v2.1.10/syncthingtray-2.1.10-x86_64-w64-mingw32.exe.zip",
+            "hash": "65b6474b321cd438cbd226abb2700d3b764017cfdae77d9dcec1afb66f898305"
+        },
+        "32bit": {
+            "url": "https://github.com/Martchus/syncthingtray/releases/download/v2.1.10/syncthingtray-qt5-2.1.10-i686-w64-mingw32.exe.zip",
+            "hash": "aeb790c424c68b2c1e10bc061874319f2e2fae2079a6e93119e2c0c0dc5c319f"
+        },
+        "arm64": {
+            "url": "https://github.com/Martchus/syncthingtray/releases/download/v2.1.10/syncthingtray-2.1.10-aarch64-w64-mingw32.exe.zip",
+            "hash": "95e347fb14e4fa8e55e78e86793521cf0ad4be5c7e0f6f0c2ff4813976403305"
+        }
+    },
+    "pre_install": [
+        "Move-Item \"$dir\\syncthingtray-*-mingw32.exe\" \"$dir\\syncthingtray.exe\"",
+        "Move-Item \"$dir\\syncthingtray-*-mingw32-cli.exe\" \"$dir\\syncthingtray-cli.exe\""
+    ],
+    "##": "syncthingtray.ini will recreate by syncthingtray.exe",
+    "post_install": [
+        "$config = \"syncthingtray.ini\"",
+        "ensure $persist_dir",
+        "if (!(Test-Path \"$persist_dir\\$config\")) { New-Item \"$persist_dir\\$config\" -ItemType File | Out-Null }",
+        "move-item \"$persist_dir\\$config\" \"$dir\""
+    ],
+    "pre_uninstall": [
+        "ensure $persist_dir",
+        "move-item \"$dir\\syncthingtray.ini\" \"$persist_dir\""
+    ],
+    "bin": "syncthingtray-cli.exe",
+    "shortcuts": [
+        [
+            "syncthingtray.exe",
+            "Syncthing Tray"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Martchus/syncthingtray/releases/download/v$version/syncthingtray-$version-x86_64-w64-mingw32.exe.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/Martchus/syncthingtray/releases/download/v$version/syncthingtray-qt5-$version-i686-w64-mingw32.exe.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/Martchus/syncthingtray/releases/download/v$version/syncthingtray-$version-aarch64-w64-mingw32.exe.zip"
+            }
+        }
+    }
+}

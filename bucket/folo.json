@@ -1,0 +1,50 @@
+{
+    "version": "1.19.0",
+    "description": "Follow everything in one place",
+    "homepage": "https://folo.is/",
+    "license": "GPL-3.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/RSSNext/Folo/releases/download/desktop%2Fv1.19.0/Folo-1.19.0-windows-x64.exe#/dl.7z",
+            "hash": "sha512:77b3dc8bfaf6bc8ffec9f3bfeb277f0c01acb44dc8d896b9bcc2670b923acae21a94df1a31152cd87972367fb1abc95d1c6c83df0731bef8e01f666fd5fbeb41"
+        }
+    },
+    "pre_install": [
+        "Get-ChildItem \"$dir\\*\" -Exclude 'Folo-*nupkg' | Remove-Item",
+        "Expand-7zipArchive \"$dir\\Folo-*-full.nupkg\" -ExtractDir 'lib\\net45' -Removal"
+    ],
+    "post_install": [
+        "if (Test-Path $env:APPDATA\\Folo) {",
+        "    Write-Host \"`r`nMove config from non-portable version...\"",
+        "    Copy-Item -Path $env:APPDATA\\Folo\\* -Destination \"$persist_dir\\UserData\" -Force -Recurse | Out-Null",
+        "    Remove-Item $env:APPDATA\\Folo -Force -Recurse",
+        "}",
+        "New-Item -ItemType Junction -Path $env:APPDATA\\Folo -Target $persist_dir\\UserData | Out-Null"
+    ],
+    "uninstaller": {
+        "script": "Remove-Item $env:APPDATA\\Folo -Force -Recurse"
+    },
+    "shortcuts": [
+        [
+            "Folo.exe",
+            "Folo"
+        ]
+    ],
+    "persist": "UserData",
+    "checkver": {
+        "github": "https://api.github.com/repos/RSSNext/Folo/releases",
+        "jsonpath": "$[*].tag_name",
+        "regex": "desktop/v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/RSSNext/Folo/releases/download/desktop%2Fv$version/Folo-$version-windows-x64.exe#/dl.7z",
+                "hash": {
+                    "url": "$baseurl/latest.yml",
+                    "regex": "(?sm)x64.exe.*?sha512:\\s+$base64"
+                }
+            }
+        }
+    }
+}

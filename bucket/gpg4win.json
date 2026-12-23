@@ -1,0 +1,31 @@
+{
+    "version": "5.1.2",
+    "description": "GNU Privacy Guard for Windows is encryption software for files and emails.",
+    "homepage": "https://www.gpg4win.org",
+    "license": "GPL-2.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://files.gpg4win.org/gpg4win-5.1.2.exe",
+            "hash": "6bd36865f951c299e559ecb891f22e19b6fa0f4dfedc596f73d259f8365408eb"
+        }
+    },
+    "post_install": [
+        "Start-Process \"$dir\\$fname\" -ArgumentList @('/S', \"/D=$dir\\Gpg4win\") -WindowStyle Hidden -Wait",
+        "Remove-Item \"$dir\\$fname\""
+    ],
+    "pre_uninstall": "Start-Process \"$dir\\Gpg4win\\gpg4win-uninstall.exe\" '/S' -Wait",
+    "checkver": {
+        "url": "https://www.gpg4win.org/get-gpg4win.html",
+        "regex": "Download Gpg4win ([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://files.gpg4win.org/gpg4win-$version.exe"
+            }
+        },
+        "hash": {
+            "url": "https://gpg4win.org/package-integrity.html"
+        }
+    }
+}

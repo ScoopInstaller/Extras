@@ -1,0 +1,42 @@
+{
+    "version": "5.2.3",
+    "description": "Visualisation, analysis, and annotation of music audio recordings.",
+    "homepage": "https://www.sonicvisualiser.org",
+    "license": "GPL-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/sonic-visualiser/sonic-visualiser/releases/download/sv_v5.2.3/sonic-visualiser-5.2.3-win64.msi",
+            "hash": "56ca839c6df94860fe654f4689b5468ce58f5763720b1289dcef085662d79f57",
+            "extract_dir": "PFiles64\\Sonic Visualiser"
+        }
+    },
+    "shortcuts": [
+        [
+            "Sonic Visualiser.exe",
+            "Sonic Visualiser"
+        ]
+    ],
+    "post_uninstall": [
+        "if ($purge) {",
+        "    $Directories = [string[]](",
+        "        [System.IO.Path]::Combine($env:APPDATA, 'sonic-visualiser')",
+        "    )",
+        "    $Directories.ForEach{",
+        "        if ([System.IO.Directory]::Exists($_)) {",
+        "            $null = [System.IO.Directory]::Delete($_,$true)",
+        "        }",
+        "    }",
+        "}"
+    ],
+    "checkver": {
+        "github": "https://api.github.com/repos/sonic-visualiser/sonic-visualiser/releases/latest",
+        "regex": "^sv_(?:v|V)?([\\d.]+)$"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/sonic-visualiser/sonic-visualiser/releases/download/sv_v$version/sonic-visualiser-$version-win64.msi"
+            }
+        }
+    }
+}

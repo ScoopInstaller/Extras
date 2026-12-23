@@ -1,0 +1,53 @@
+{
+    "version": "26.11",
+    "description": "Powerful and intelligent flash cards",
+    "homepage": "https://apps.ankiweb.net",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ankitects/anki/releases/download/26.11/anki-26.11-win-x64.msi",
+            "hash": "198418d3356e232533d7bb80c3881fb1b82c20bffc1abe26afcadc17eb5f08d8",
+            "extract_dir": "PFiles64\\Anki"
+        },
+        "arm64": {
+            "url": "https://github.com/ankitects/anki/releases/download/26.11/anki-26.11-win-arm64.msi",
+            "hash": "c4c3b75843dde82ed6415a2ae4185e9770ed3151e4e9945aac993e8a1212fbea",
+            "extract_dir": "PFiles64\\Anki"
+        }
+    },
+    "pre_install": [
+        "@(",
+        "   '@echo off'",
+        "   'echo Starting Anki...'",
+        "   'set \"USB_ROOT=%~dp0\"'",
+        "   'set \"ANKI_LAUNCHER=%USB_ROOT%\\anki\"'",
+        "   'set \"ANKI_BASE=%USB_ROOT%\\data\"'",
+        "   'start /b \"\" \"%ANKI_LAUNCHER%\"'",
+        ") | Set-Content \"$dir\\anki.cmd\" -Encoding ASCII"
+    ],
+    "bin": "anki.cmd",
+    "shortcuts": [
+        [
+            "anki.cmd",
+            "Anki",
+            "",
+            "anki.exe"
+        ]
+    ],
+    "persist": "data",
+    "checkver": {
+        "github": "https://api.github.com/repos/ankitects/anki/releases",
+        "jsonpath": "$[*].assets[*].browser_download_url",
+        "regex": "download/(?<version>[\\d.]+)/anki-\\k<version>-win-x64\\.msi"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ankitects/anki/releases/download/$version/anki-$version-win-x64.msi"
+            },
+            "arm64": {
+                "url": "https://github.com/ankitects/anki/releases/download/$version/anki-$version-win-arm64.msi"
+            }
+        }
+    }
+}

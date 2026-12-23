@@ -1,0 +1,45 @@
+{
+    "version": "3.6.0",
+    "description": "Everything integration for the Windows taskbar.",
+    "homepage": "https://github.com/srwi/EverythingToolbar",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/srwi/EverythingToolbar/blob/HEAD/LICENSE"
+    },
+    "suggest": {
+        "everything": "extras/everything",
+        ".NET Desktop Runtime 8.0": "versions/windowsdesktop-runtime-8.0"
+    },
+    "innosetup": true,
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/srwi/EverythingToolbar/releases/download/3.6.0/EverythingToolbar-3.6.0-x64.exe",
+            "hash": "96390357b7ab7294064c6a5c7d91227c6adef621aaf7f5ab9a8c123d536dfc97"
+        },
+        "arm64": {
+            "url": "https://github.com/srwi/EverythingToolbar/releases/download/3.6.0/EverythingToolbar-3.6.0-arm64.exe",
+            "hash": "83cec3623a1de8f05b6de9f575c1e20f2ae5a347154396d5529bec46929c0e6e"
+        }
+    },
+    "pre_install": [
+        "Get-ChildItem -Path $dir -Include '*,1*' -Recurse | Rename-Item -NewName { $_.Name -replace ',1\\.', '.' }",
+        "Get-ChildItem -Path $dir -Include '*,2*' -Recurse | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue"
+    ],
+    "shortcuts": [
+        [
+            "EverythingToolbar.Launcher.exe",
+            "EverythingToolbar"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/srwi/EverythingToolbar/releases/download/$version/EverythingToolbar-$version-x64.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/srwi/EverythingToolbar/releases/download/$version/EverythingToolbar-$version-arm64.exe"
+            }
+        }
+    }
+}

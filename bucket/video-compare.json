@@ -1,0 +1,35 @@
+{
+    "version": "20261123",
+    "description": "Split screen video comparison tool using FFmpeg and SDL2.",
+    "homepage": "https://github.com/pixop/video-compare",
+    "license": "GPL-2.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/pixop/video-compare/releases/download/20261123/video-compare-20261123-win10-x86_64.zip",
+            "hash": "7f8e1127a579696b569487484b47ce771a70fe183483b90d40aa5b2bd7b214f6"
+        }
+    },
+    "post_install": [
+        "$LnkPath = Join-Path ([System.Environment]::GetFolderPath('SendTo')) video-compare.lnk",
+        "if (Test-Path $LnkPath){Remove-Item $LnkPath}",
+        "$WScriptShell = New-Object -ComObject WScript.Shell",
+        "$Shortcut = $WScriptShell.CreateShortcut($LnkPath)",
+        "$Shortcut.TargetPath = (Join-Path $DIR video-compare.exe)",
+        "$Shortcut.Save()"
+    ],
+    "uninstaller": {
+        "script": [
+            "$LnkPath = Join-Path ([System.Environment]::GetFolderPath('SendTo')) video-compare.lnk",
+            "if (Test-Path $LnkPath){Remove-Item $LnkPath}"
+        ]
+    },
+    "bin": "video-compare.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/pixop/video-compare/releases/download/$version/video-compare-$version-win10-x86_64.zip"
+            }
+        }
+    }
+}

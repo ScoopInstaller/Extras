@@ -1,0 +1,78 @@
+{
+    "##": "Renaming .msi to .msi_ to avoid auto extraction",
+    "version": "2.7.10-I001",
+    "description": "A flexible virtual private network (VPN) solution to secure data communications.",
+    "homepage": "https://openvpn.net",
+    "license": "GPL-2.0-only",
+    "suggest": {
+        "openssl": [
+            "openssl",
+            "openssl-light"
+        ]
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.10-I001-amd64.msi#/setup.msi_",
+            "hash": "77b20c83628280422ca04d8979ff61e5871592283231b258eec63afd1e8f3bc3"
+        },
+        "32bit": {
+            "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.10-I001-x86.msi#/setup.msi_",
+            "hash": "9cd953ebae5358b5c5f2b19bf5aaedfd369a96da0861e5b472310e0ca43e9b2f"
+        },
+        "arm64": {
+            "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.10-I001-arm64.msi#/setup.msi_",
+            "hash": "07c8aa83d9c0d682b23ec4e5b3e3aa1ca71759b17eef54ea786b21ba95131926"
+        }
+    },
+    "pre_install": [
+        "if ([Environment]::OSVersion.Version.Major -lt 10) { error 'Windows 10 is required since version 2.4.8. Use \"versions/openvpn-w7\" instead'; break }",
+        "if (-not (is_admin)) { error 'Administrator privileges are needed for installation'; break }",
+        "Invoke-ExternalCommand msiexec -ArgumentList @('/i', \"`\"$dir\\setup.msi_`\"\", \"PRODUCTDIR=`\"$dir`\"\", 'ADDLOCAL=OpenVPN.GUI,OpenVPN.Service,OpenVPN.Documentation,OpenVPN.SampleCfg,OpenSSL,EasyRSA,OpenVPN,OpenVPN.GUI.OnLogon,Drivers.TAPWindows6,Drivers,Drivers.OvpnDco', '/passive') -RunAs | Out-Null",
+        "Remove-Item \"$Env:Public\\Desktop\\OpenVPN*.lnk\""
+    ],
+    "post_install": [
+        "# Persist manually because the uninstaller deletes the 'config' and 'config-auto' folder",
+        "'config', 'config-auto' | ForEach-Object {",
+        "    if (Test-Path -Path \"$persist_dir\\$_\") {",
+        "        Copy-Item -Path \"$persist_dir\\$_\" -Destination $dir -Force -Recurse",
+        "    }",
+        "}",
+        "if (-not (Test-Path -Path \"$persist_dir\\config\")) {",
+        "    Copy-Item -Path \"$dir\\sample-config\\*\" -Destination \"$dir\\config\\\" -Force -Recurse",
+        "}"
+    ],
+    "pre_uninstall": [
+        "# Persist manually because the uninstaller deletes the 'config' and 'config-auto' folder",
+        "'config', 'config-auto' | ForEach-Object {",
+        "    if (Test-Path -Path \"$dir\\$_\") {",
+        "        ensure $persist_dir | Out-Null",
+        "        Copy-Item -Path \"$dir\\$_\" -Destination $persist_dir -Force -Recurse",
+        "    }",
+        "}",
+        "Stop-Process -Name 'openvpn*' -Force -ErrorAction SilentlyContinue"
+    ],
+    "uninstaller": {
+        "script": [
+            "if (-not (is_admin)) { error 'Admin privileges are needed.'; break }",
+            "Invoke-ExternalCommand msiexec -ArgumentList ('/x', \"`\"$dir\\setup.msi_`\"\", '/passive') -RunAs | Out-Null"
+        ]
+    },
+    "bin": "bin\\openvpn.exe",
+    "checkver": {
+        "url": "https://openvpn.net/index.php/open-source/downloads.html",
+        "regex": "OpenVPN-([\\d.]+-I[\\d]+)-amd64\\.msi"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-$version-amd64.msi#/setup.msi_"
+            },
+            "32bit": {
+                "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-$version-x86.msi#/setup.msi_"
+            },
+            "arm64": {
+                "url": "https://swupdate.openvpn.org/community/releases/OpenVPN-$version-arm64.msi#/setup.msi_"
+            }
+        }
+    }
+}

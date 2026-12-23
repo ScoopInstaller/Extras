@@ -1,0 +1,47 @@
+{
+    "version": "0.6.2",
+    "description": "Open-source voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+    "homepage": "https://voicestudio.sh",
+    "license": {
+        "identifier": "AGPL-3.0-only",
+        "url": "https://github.com/debpalash/VoiceStudio/blob/main/LICENSE-NOTICE.md"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/debpalash/VoiceStudio/releases/download/v0.6.2/VoiceStudio-0.6.2-win-x64.exe#/dl.7z",
+            "hash": "344a8563f2d1975e05fa6e804881ad049e9ccf1e3a10269d79376c4d71d712d0"
+        },
+        "arm64": {
+            "url": "https://github.com/debpalash/VoiceStudio/releases/download/v0.6.2/VoiceStudio-0.6.2-win-arm64.exe#/dl.7z",
+            "hash": "34c2daf0a9c0ab74fa95279a5b106e65dd7345ffc44e24f86564371536dfef66"
+        }
+    },
+    "pre_install": [
+        "Remove-Item \"$dir\\resources\" -Recurse -Force -ErrorAction SilentlyContinue",
+        "Get-Item \"$dir\\`$PLUGINSDIR\\app*.7z\" | Select-Object -First 1 | Expand-7zipArchive -DestinationPath $dir",
+        "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Force -Recurse -ErrorAction Ignore"
+    ],
+    "bin": "VoiceStudio.exe",
+    "shortcuts": [
+        [
+            "VoiceStudio.exe",
+            "VoiceStudio"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/debpalash/VoiceStudio"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/debpalash/VoiceStudio/releases/download/v$version/VoiceStudio-$version-win-x64.exe#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://github.com/debpalash/VoiceStudio/releases/download/v$version/VoiceStudio-$version-win-arm64.exe#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}

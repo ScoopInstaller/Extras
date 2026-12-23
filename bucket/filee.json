@@ -1,0 +1,54 @@
+{
+    "version": "2.7.0",
+    "description": "A free, open-source file converter you use by dragging.",
+    "homepage": "https://filee.sh",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/KnifeLemon/Filee/releases/download/v2.7.0/Filee-2.7.0-win-Portable.zip",
+            "hash": "54eeaeca7fba17de06acb259e7977e60d15954c42acb74f80282589baac6ca0c"
+        },
+        "arm64": {
+            "url": "https://github.com/KnifeLemon/Filee/releases/download/v2.7.0/Filee-2.7.0-win-arm64-Portable.zip",
+            "hash": "fd5c35068d90e6a381a905a6f40bdb761d8392cd2b2fee38c2411f31d99e1504"
+        }
+    },
+    "post_install": [
+        "if ((Test-Path \"$env:APPDATA\\Filee\\*\") -and (-not (Test-Path \"$persist_dir\\data\\*\"))) {",
+        "    Write-Host \"`r`nMove app data from non-portable version...\"",
+        "    Copy-Item -Path \"$env:APPDATA\\Filee\\*\" -Destination \"$persist_dir\\data\" -Force -Recurse -ErrorAction Stop | Out-Null",
+        "    Remove-Item $env:APPDATA\\Filee -Force -Recurse",
+        "}"
+    ],
+    "bin": "cli\\filee.cmd",
+    "shortcuts": [
+        [
+            "Filee.exe",
+            "Filee"
+        ]
+    ],
+    "persist": "data",
+    "pre_uninstall": [
+        "if ($cmd -eq 'uninstall') {",
+        "    Remove-Item -LiteralPath 'HKCU:\\Software\\Classes\\*\\shell\\Filee' -Recurse -Force -ErrorAction SilentlyContinue",
+        "    Get-AppxPackage -Name 'Filee.ExplorerMenu' | Remove-AppxPackage -ErrorAction SilentlyContinue",
+        "}"
+    ],
+    "checkver": {
+        "github": "https://github.com/KnifeLemon/Filee"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/KnifeLemon/Filee/releases/download/v$version/Filee-$version-win-Portable.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/KnifeLemon/Filee/releases/download/v$version/Filee-$version-win-arm64-Portable.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/Filee-$version-SHA256SUMS.txt",
+            "regex": "$sha256\\s+$basename"
+        }
+    }
+}

@@ -1,0 +1,43 @@
+{
+    "version": "0.14.5",
+    "description": "Open-source automated time tracker",
+    "homepage": "https://activitywatch.net/",
+    "license": "MPL-2.0",
+    "notes": [
+        "Add to startup:",
+        "New-ItemProperty -Path HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run -Name ActivityWatch -PropertyType String -Value \"$dir\\aw-qt.exe\"",
+        "",
+        "Remove from startup:",
+        "Remove-ItemProperty -Path HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run -Name ActivityWatch"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-v0.14.5-windows-x86_64.zip",
+            "hash": "9c8d52034f44afdc896e610244becc4550295c299d7cadf46d24a9d1766a4ed1"
+        }
+    },
+    "bin": "aw-qt.exe",
+    "shortcuts": [
+        [
+            "aw-qt.exe",
+            "ActivityWatch"
+        ]
+    ],
+    "extract_dir": "activitywatch",
+    "pre_uninstall": [
+        "if (Get-Service -Name 'aw-qt.exe' -ErrorAction 'SilentlyContinue') {",
+        "    if (!(is_admin)) { error \"Admin rights required to remove ActivityWatch service\"; break }",
+        "    Start-Process \"$dir\\aw-qt.exe\" -Wait -Verb 'RunAs' -ArgumentList 'uninstall' -WindowStyle 'Hidden'",
+        "}"
+    ],
+    "checkver": {
+        "github": "https://github.com/ActivityWatch/activitywatch"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v$version/activitywatch-v$version-windows-x86_64.zip"
+            }
+        }
+    }
+}

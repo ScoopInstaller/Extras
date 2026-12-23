@@ -1,0 +1,54 @@
+{
+    "version": "3.46",
+    "description": "BitTorrent client with advanced features",
+    "homepage": "https://tixati.com",
+    "license": {
+        "identifier": "Freeware",
+        "url": "https://www.tixati.com/tixati_eula.txt"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://download.tixati.com/tixati-3.46-1.win64-install.exe#/dl.7z",
+            "hash": "094a4e91cb1711a1e8518a6fab309be5eef2de7a3b77bb67e153427ba90c61a6"
+        },
+        "32bit": {
+            "url": "https://download.tixati.com/tixati-3.46-1.win32-install.exe#/dl.7z",
+            "hash": "348e67b0ab4fc18db5be13baf3574aa219034a88684f908effea3375ef0d1e1a"
+        }
+    },
+    "installer": {
+        "script": [
+            "New-Item \"$dir\\tixati_portable_mode.txt\" | Out-Null",
+            "Move-Item \"$dir\\*~\" \"$dir\\tixati.exe\"",
+            "if (Test-Path \"$persist_dir\") { Copy-Item \"$persist_dir\\*\" \"$dir\" -Force }"
+        ]
+    },
+    "uninstaller": {
+        "script": "Copy-Item \"$dir\\*.dat\" \"$persist_dir\" -Force"
+    },
+    "bin": "tixati.exe",
+    "shortcuts": [
+        [
+            "tixati.exe",
+            "Tixati"
+        ]
+    ],
+    "persist": [
+        "downloads",
+        "incomplete-pieces"
+    ],
+    "checkver": {
+        "url": "https://tixati.com/",
+        "regex": "Version ([\\d.]+) Now Available!"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://download.tixati.com/tixati-$version-1.win64-install.exe#/dl.7z"
+            },
+            "32bit": {
+                "url": "https://download.tixati.com/tixati-$version-1.win32-install.exe#/dl.7z"
+            }
+        }
+    }
+}

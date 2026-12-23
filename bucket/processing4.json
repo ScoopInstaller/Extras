@@ -1,0 +1,38 @@
+{
+    "version": "1436-4.5.8",
+    "description": "A flexible software sketchbook and a language for learning how to code.",
+    "homepage": "https://processing.org/",
+    "license": "GPL-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/processing/processing4/releases/download/processing-1436-4.5.8/processing-4.5.8-windows-x64-portable.zip",
+            "hash": "4c65a4aa533df51b708f07554109da5e9843c86da3e5bfbe959f87bd8c983740"
+        }
+    },
+    "extract_dir": "Processing",
+    "bin": "Processing.exe",
+    "shortcuts": [
+        [
+            "Processing.exe",
+            "Processing"
+        ]
+    ],
+    "pre_uninstall": [
+        "if ($cmd -eq 'uninstall') {",
+        "   Remove-Item 'HKCU:\\SOFTWARE\\Classes\\pde', 'HKCU:\\SOFTWARE\\Classes\\Processing.Document' -ErrorAction 'SilentlyContinue' -Recurse -Force",
+        "   foreach ($item in 'Contribution', 'Sketch') { Remove-Item 'HKCU:\\SOFTWARE\\Classes\\Processing.$item.Document' -ErrorAction 'SilentlyContinue' -Recurse -Force }",
+        "}"
+    ],
+    "checkver": {
+        "github": "https://api.github.com/repos/processing/processing4/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "^processing-([\\d.-]+)$"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/processing/processing4/releases/download/processing-$version/processing-$preReleaseVersion-windows-x64-portable.zip"
+            }
+        }
+    }
+}

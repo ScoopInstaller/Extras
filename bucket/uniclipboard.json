@@ -1,0 +1,52 @@
+{
+    "version": "2.5.1.2",
+    "description": "Cross-device clipboard synchronization",
+    "homepage": "https://uniclipboard.app",
+    "license": "AGPL-3.0-only",
+    "notes": [
+        "Portable v2 data stays in the persisted data directory.",
+        "All paired devices must use v2.",
+        "Quit v1 before starting v2.",
+        "Import v1 history explicitly with `unic migrate`."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/UniClipboard/UniClipboard/releases/download/desktop%2Fv2.5.1-build.2/uniclipboard-2.5.1-build.2-windows-amd64-portable.zip",
+            "hash": "73a966a013aa9273b9c8b81a6dadea6d85b019fe5e7fdd527918dbd2afb6b70a"
+        },
+        "arm64": {
+            "url": "https://github.com/UniClipboard/UniClipboard/releases/download/desktop%2Fv2.5.1-build.2/uniclipboard-2.5.1-build.2-windows-arm64-portable.zip",
+            "hash": "181b5de6b880a03b4bacc17c6815dc7658f7039fb2e3b893b82ede611ca491e3"
+        }
+    },
+    "bin": [
+        "unic.exe",
+        "unicd.exe"
+    ],
+    "shortcuts": [
+        [
+            "unic-desktop.exe",
+            "Unic"
+        ]
+    ],
+    "persist": "data",
+    "checkver": {
+        "url": "https://api.github.com/repos/UniClipboard/UniClipboard/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "desktop/v(?<product>[\\d.]+)-build\\.(?<build>\\d+)",
+        "replace": "${product}.${build}"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/UniClipboard/UniClipboard/releases/download/desktop%2Fv$matchProduct-build.$matchBuild/uniclipboard-$matchProduct-build.$matchBuild-windows-amd64-portable.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/UniClipboard/UniClipboard/releases/download/desktop%2Fv$matchProduct-build.$matchBuild/uniclipboard-$matchProduct-build.$matchBuild-windows-arm64-portable.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}

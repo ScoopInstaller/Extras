@@ -1,0 +1,54 @@
+{
+    "version": "1.2.8",
+    "description": "A modern lightweight database client built with Wails and React.",
+    "homepage": "https://gonavi.org",
+    "license": "Apache-2.0",
+    "suggest": {
+        "vcredist": "extras/vcredist2022",
+        "Microsoft Edge WebView2": "extras/webview2"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Syngnat/GoNavi/releases/download/v1.2.8/GoNavi-1.2.8-Windows-Amd64-Portable.zip",
+            "hash": "3d1ceadf2fa5aacc23287529279ca8c3bc579ca22880d8240d6e2770639a3d88"
+        },
+        "arm64": {
+            "url": "https://github.com/Syngnat/GoNavi/releases/download/v1.2.8/GoNavi-1.2.8-Windows-Arm64-Portable.zip",
+            "hash": "c42ece129ec697bbf8b6dd5644c9d486dc1b5e5a7119441db5eac58ee1e5406d"
+        }
+    },
+    "shortcuts": [
+        [
+            "GoNavi.exe",
+            "GoNavi"
+        ]
+    ],
+    "post_install": [
+        "if (Test-Path $env:USERPROFILE\\.gonavi) {",
+        "    Write-Host \"`r`nMove config from non-portable version...\"",
+        "    Copy-Item -Path $env:USERPROFILE\\.gonavi\\* -Destination \"$persist_dir\\data\" -Force -Recurse -ErrorAction Stop | Out-Null",
+        "    Remove-Item $env:USERPROFILE\\.gonavi -Force -Recurse",
+        "}"
+    ],
+    "env_set": {
+        "GONAVI_DATA_ROOT": "$dir\\data",
+        "GONAVI_LOG_DIR": "$dir\\data\\logs"
+    },
+    "persist": "data",
+    "checkver": {
+        "github": "https://github.com/Syngnat/GoNavi"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Syngnat/GoNavi/releases/download/v$version/GoNavi-$version-Windows-Amd64-Portable.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/Syngnat/GoNavi/releases/download/v$version/GoNavi-$version-Windows-Arm64-Portable.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS"
+        }
+    }
+}

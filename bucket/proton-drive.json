@@ -1,0 +1,42 @@
+{
+    "version": "3.2.0",
+    "description": "Free end-to-end encrypted cloud storage made by Proton.",
+    "homepage": "https://proton.me/drive",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://proton.me/download/drive/windows/3.2.0/x64/Proton%20Drive%20Setup%203.2.0.exe",
+            "hash": "f6689275d42fa2cba698b8134275b49eb35c5603618e04ee972655528074eaba"
+        },
+        "arm64": {
+            "url": "https://proton.me/download/drive/windows/3.2.0/arm64/Proton%20Drive%20Setup%203.2.0.exe",
+            "hash": "4929c6d85ea30a87fb56f8d567e4968eb998eac40a855b1f65fc4636a322f7f3"
+        }
+    },
+    "pre_install": [
+        "Expand-DarkArchive -Path \"$dir\\$fname\" -DestinationPath \"$dir\\tmp\" -Removal",
+        "$msi = Get-ChildItem \"$dir\\tmp\\AttachedContainer\\*.msi\" | Select-Object -First 1 -ExpandProperty FullName",
+        "Expand-MsiArchive $msi -ExtractDir 'PFiles64\\Proton\\Drive' -DestinationPath \"$dir\"",
+        "Remove-Item \"$dir\\tmp\" -Recurse -Force"
+    ],
+    "shortcuts": [
+        [
+            "ProtonDrive.exe",
+            "Proton\\Proton Drive"
+        ]
+    ],
+    "checkver": {
+        "url": "https://proton.me/download/drive/windows/version.json",
+        "jsonpath": "$.Releases[?(@.CategoryName == 'Stable')].Version"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://proton.me/download/drive/windows/$version/x64/Proton%20Drive%20Setup%20$version.exe"
+            },
+            "arm64": {
+                "url": "https://proton.me/download/drive/windows/$version/arm64/Proton%20Drive%20Setup%20$version.exe"
+            }
+        }
+    }
+}

@@ -1,0 +1,46 @@
+{
+    "version": "2.3.0",
+    "description": "Open-source (FOSS) todo manager based on the todo.txt syntax",
+    "homepage": "https://github.com/ransome1/sleek",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ransome1/sleek/releases/download/v2.3.0/sleek-2.3.0-win-x64-Setup.exe#/dl.7z",
+            "hash": "sha512:a2a737107ee947eeeeddc01c11696cd83c92940029944f94b5f4a4b17a6a0a82889948d5382aee56365c7547c01d9c099c9eb23134a1ac2e40dcfa7c56a40747"
+        },
+        "arm64": {
+            "url": "https://github.com/ransome1/sleek/releases/download/v2.3.0/sleek-2.3.0-win-arm64-Setup.exe#/dl.7z",
+            "hash": "sha512:709adb321cbf3917b709c7b7ec838f55b83745d3b14472a601e9acc2356b0a6d231480f826360e067d659500b9053c08beb09ebbb708d9bbb024e7bc1c2302cb"
+        }
+    },
+    "pre_install": [
+        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-*.7z\" \"$dir\"",
+        "Remove-Item \"$dir\\`$*\" -Force -Recurse",
+        "if (!(Test-Path \"$persist_dir\\user-preferences.json\")) {",
+        "    New-Item \"$dir\\user-preferences.json\" -ItemType File | Out-Null",
+        "}"
+    ],
+    "bin": "sleek.exe",
+    "shortcuts": [
+        [
+            "sleek.exe",
+            "Sleek"
+        ]
+    ],
+    "persist": "user-preferences.json",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ransome1/sleek/releases/download/v$version/sleek-$version-win-x64-Setup.exe#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://github.com/ransome1/sleek/releases/download/v$version/sleek-$version-win-arm64-Setup.exe#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/latest.yml",
+            "regex": "(?sm)$basename.*?sha512:\\s+$base64"
+        }
+    }
+}
