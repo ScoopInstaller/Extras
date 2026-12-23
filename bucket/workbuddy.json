@@ -18,11 +18,17 @@
             "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Force -Recurse -ErrorAction Ignore"
         ]
     },
-    "shortcuts": [
-        [
-            "WorkBuddyAI.exe",
-            "WorkBuddyAI"
-        ]
+    "post_install": [
+        "# WorkBuddy's launcher rejects paths containing reparse points (such as Scoop's 'current' junction) and requires an activation record in the real version directory",
+        "if (!(Test-Path \"$original_dir\\activation.record\")) {",
+        "    $versionDir = Get-ChildItem \"$original_dir\\versions\" -Directory | Select-Object -First 1",
+        "    $p = Start-Process -FilePath \"$original_dir\\WorkBuddyAI.exe\" -ArgumentList @('--wb-activation-initialize', $versionDir.Name) -Wait -PassThru",
+        "    if ($p.ExitCode -ne 0) { abort \"WorkBuddyAI launcher initialization failed (exit code $($p.ExitCode))\" }",
+        "}",
+        "startmenu_shortcut \"$original_dir\\WorkBuddyAI.exe\" 'WorkBuddyAI' $null $null $global"
+    ],
+    "post_uninstall": [
+        "Remove-Item \"$(shortcut_folder $global)\\WorkBuddyAI.lnk\" -Force -ErrorAction Ignore"
     ],
     "checkver": {
         "url": "https://www.workbuddy.ai/v2/update?platform=workbuddy-win32-x64-user",
