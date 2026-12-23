@@ -1,0 +1,42 @@
+{
+    "version": "1.0.2",
+    "description": "KeyPresto is a minimal Windows tray utility for clipboard management, snippets, autocompletion, and text expansion.",
+    "homepage": "https://keypresto.com/",
+    "license": "Freeware",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/keypresto/dist/releases/download/v1.0.2/keypresto.zip#/keypresto.scoop-payload",
+            "hash": "98D90AC25EA3107FDF998514F4838A616AC1744C35D1681EAFFC47C0E52B7E84"
+        }
+    },
+    "extract_dir": "KeyPresto",
+    "pre_install": [
+        "$ErrorActionPreference = 'Stop'",
+        "if ($global) { abort 'KeyPresto supports per-user Scoop installs only. Install without --global.' }",
+        "$root = [IO.Directory]::CreateDirectory($persist_dir).FullName",
+        "$rootToml = (ConvertTo-Json -InputObject $root -Compress).Replace([string][char]127, '\\u007F')",
+        "[IO.File]::WriteAllLines((Join-Path $dir 'keypresto-runtime.toml'), [string[]]@('mode = \"scoop\"', ('root_dir = ' + $rootToml)))",
+        "Rename-Item -LiteralPath (Join-Path $dir 'keypresto.scoop-payload') -NewName 'keypresto.zip'",
+        "Invoke-Extraction -Path $dir -Name 'keypresto.zip' -Manifest $manifest -ProcessorArchitecture $architecture"
+    ],
+    "persist": [
+        "data"
+    ],
+    "shortcuts": [
+        [
+            "keypresto.exe",
+            "KeyPresto"
+        ]
+    ],
+    "checkver": {
+        "url": "https://keypresto.com/releases/latest/keypresto.zip.json",
+        "jsonpath": "$.version"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/keypresto/dist/releases/download/v$version/keypresto.zip#/keypresto.scoop-payload"
+            }
+        }
+    }
+}
