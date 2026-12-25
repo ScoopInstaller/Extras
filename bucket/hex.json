@@ -1,0 +1,81 @@
+{
+    "version": "3.8.1",
+    "description": "Press-and-hold a hotkey to transcribe your voice and paste the text wherever you're typing.",
+    "homepage": "https://anoma.ly/hex",
+    "license": "MIT",
+    "notes": [
+        "Start Hex from the Start Menu shortcut, or run 'hex start'.",
+        "Updates are handled by Scoop: run 'scoop update hex'.",
+        "Speech models and settings live in your user profile, not in the scoop folder, so they survive updates."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": [
+                "https://github.com/anomalyco/hex/releases/download/v3.8.1/hex-3.8.1-windows-x64.exe#/hex.exe",
+                "https://github.com/anomalyco/hex/releases/download/v3.8.1/hex-3.8.1-windows-x64.com#/hex.com"
+            ],
+            "hash": [
+                "dcfac5e5398d33fd76aa79f3a5a11a1bd777ff235cd90aa2d28587403234b3a0",
+                "588d163951eafbeb81ff2817be9884403909a72ed74f8d507cb285643cf2d9b6"
+            ]
+        },
+        "arm64": {
+            "url": [
+                "https://github.com/anomalyco/hex/releases/download/v3.8.1/hex-3.8.1-windows-arm64.exe#/hex.exe",
+                "https://github.com/anomalyco/hex/releases/download/v3.8.1/hex-3.8.1-windows-arm64.com#/hex.com"
+            ],
+            "hash": [
+                "79f060885fbb157d33f486ac922d203a5cca5e88876697adc7b07eaf8f9e33d0",
+                "7e998ffb7316231ceaf73a514af5f309a60059d68c0fce7eda848794c685e2fe"
+            ]
+        }
+    },
+    "pre_uninstall": "Get-Process -Name hex -ErrorAction SilentlyContinue | Where-Object { $_.Path -like \"$dir\\*\" } | Stop-Process -Force",
+    "bin": "hex.com",
+    "shortcuts": [
+        [
+            "hex.exe",
+            "Hex",
+            "app"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/anomalyco/hex"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": [
+                    "https://github.com/anomalyco/hex/releases/download/v$version/hex-$version-windows-x64.exe#/hex.exe",
+                    "https://github.com/anomalyco/hex/releases/download/v$version/hex-$version-windows-x64.com#/hex.com"
+                ],
+                "hash": [
+                    {
+                        "url": "https://api.github.com/repos/anomalyco/hex/releases/tags/v$version",
+                        "jsonpath": "$.assets[?(@.name == 'hex-$version-windows-x64.exe')].digest"
+                    },
+                    {
+                        "url": "https://api.github.com/repos/anomalyco/hex/releases/tags/v$version",
+                        "jsonpath": "$.assets[?(@.name == 'hex-$version-windows-x64.com')].digest"
+                    }
+                ]
+            },
+            "arm64": {
+                "url": [
+                    "https://github.com/anomalyco/hex/releases/download/v$version/hex-$version-windows-arm64.exe#/hex.exe",
+                    "https://github.com/anomalyco/hex/releases/download/v$version/hex-$version-windows-arm64.com#/hex.com"
+                ],
+                "hash": [
+                    {
+                        "url": "https://api.github.com/repos/anomalyco/hex/releases/tags/v$version",
+                        "jsonpath": "$.assets[?(@.name == 'hex-$version-windows-arm64.exe')].digest"
+                    },
+                    {
+                        "url": "https://api.github.com/repos/anomalyco/hex/releases/tags/v$version",
+                        "jsonpath": "$.assets[?(@.name == 'hex-$version-windows-arm64.com')].digest"
+                    }
+                ]
+            }
+        }
+    }
+}
