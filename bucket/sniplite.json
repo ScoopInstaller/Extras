@@ -1,0 +1,41 @@
+{
+    "version": "1.7.6",
+    "description": "A lightweight screenshot, pinning, and screen recording tool.",
+    "homepage": "https://github.com/MrTangLuyao/sniplite",
+    "license": "MIT",
+    "notes": "Quit sniplite from the system tray before updating.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/MrTangLuyao/sniplite/releases/download/v1.7.6/sniplite_1.7.6_portable_x64.exe#/sniplite.exe",
+            "hash": "c8df84698a8e8463740253fa5ed93daf757cbf84644528e915d125be47867b90"
+        }
+    },
+    "pre_install": [
+        "if (Test-Path \"$persist_dir\\sniplite.ini\") {",
+        "    Copy-Item \"$persist_dir\\sniplite.ini\" \"$dir\\sniplite.ini\" -Force",
+        "}"
+    ],
+    "bin": "sniplite.exe",
+    "shortcuts": [
+        [
+            "sniplite.exe",
+            "sniplite"
+        ]
+    ],
+    "uninstaller": {
+        "script": [
+            "if (Test-Path \"$dir\\sniplite.ini\") {",
+            "    New-Item -ItemType Directory -Force \"$persist_dir\" | Out-Null",
+            "    Copy-Item \"$dir\\sniplite.ini\" \"$persist_dir\\sniplite.ini\" -Force",
+            "}"
+        ]
+    },
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/MrTangLuyao/sniplite/releases/download/v$version/sniplite_$version_portable_x64.exe#/sniplite.exe"
+            }
+        }
+    }
+}
