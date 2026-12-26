@@ -1,0 +1,42 @@
+{
+    "version": "1.18.0",
+    "description": "Battery levels in the Windows tray for wireless mice, keyboards, headsets, controllers and other devices.",
+    "homepage": "https://halobattery.app/",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/HeyOkay/HaloBattery/releases/download/v1.18.0/HaloBattery-1.18.0.zip",
+            "hash": "0967f611f2672b31ea6f8e45df40e96a8abd1338f01e6f816e1375ec62d1f240"
+        }
+    },
+    "extract_dir": "HaloBattery",
+    "pre_install": [
+        "if (!(Test-Path \"$dir\\portable.txt\")) { New-Item \"$dir\\portable.txt\" -ItemType File | Out-Null }",
+        "foreach ($file in @('config.json', 'history.json', 'settings-window.json')) {",
+        "    if (Test-Path \"$persist_dir\\$file\") { Copy-Item \"$persist_dir\\$file\" \"$dir\\$file\" -Force }",
+        "}"
+    ],
+    "pre_uninstall": [
+        "New-Item -ItemType Directory -Force -Path \"$persist_dir\" | Out-Null",
+        "foreach ($file in @('config.json', 'history.json', 'settings-window.json')) {",
+        "    if (Test-Path \"$dir\\$file\") { Copy-Item \"$dir\\$file\" \"$persist_dir\\$file\" -Force }",
+        "}"
+    ],
+    "shortcuts": [
+        [
+            "HaloBattery.exe",
+            "Halo Battery"
+        ]
+    ],
+    "persist": "iconify",
+    "checkver": {
+        "github": "https://github.com/HeyOkay/HaloBattery"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/HeyOkay/HaloBattery/releases/download/v$version/HaloBattery-$version.zip"
+            }
+        }
+    }
+}
