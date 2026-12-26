@@ -1,0 +1,50 @@
+{
+    "version": "0.34.1",
+    "description": "Light, private, open source replacement for the apps of OneDrive, Dropbox, Box, and more. Built on rclone.",
+    "homepage": "https://drivecraft.fabrizioballiano.com/",
+    "license": "MIT|Apache-2.0",
+    "notes": "DriveCraft syncs to %USERPROFILE%\\DriveCraft. Its settings are in %APPDATA%\\drivecraft.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/fballiano/drivecraft/releases/download/v0.34.1/DriveCraft-0.34.1-windows-x64.zip",
+            "hash": "22270e224a54e8495fac313a21c6bc674b95d172637fd20f1eee6938d621c1a9"
+        },
+        "arm64": {
+            "url": "https://github.com/fballiano/drivecraft/releases/download/v0.34.1/DriveCraft-0.34.1-windows-arm64.zip",
+            "hash": "170df79d6b1b20681051ec4f06d345076e7a06bf809426e3e840f84c509cc652"
+        }
+    },
+    "extract_dir": "DriveCraft",
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "    Remove-ItemProperty -LiteralPath 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name 'DriveCraft' -ErrorAction SilentlyContinue",
+            "    @(",
+            "        'HKCU:\\Software\\Classes\\.drivecraft',",
+            "        'HKCU:\\Software\\Classes\\DriveCraft.Placeholder',",
+            "        'HKCU:\\Software\\Classes\\*\\shell\\DriveCraft.FreeUp',",
+            "        'HKCU:\\Software\\Classes\\Directory\\shell\\DriveCraft.FreeUp'",
+            "    ) | ForEach-Object { Remove-Item -LiteralPath $_ -Recurse -Force -ErrorAction SilentlyContinue }",
+            "}"
+        ]
+    },
+    "shortcuts": [
+        [
+            "DriveCraft.exe",
+            "DriveCraft"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/fballiano/drivecraft"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/fballiano/drivecraft/releases/download/v$version/DriveCraft-$version-windows-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/fballiano/drivecraft/releases/download/v$version/DriveCraft-$version-windows-arm64.zip"
+            }
+        }
+    }
+}
