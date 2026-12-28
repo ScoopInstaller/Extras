@@ -1,0 +1,52 @@
+{
+    "version": "2.4.1",
+    "description": "Clipboard manager that remembers what you copy — text, images, files and folders",
+    "homepage": "https://github.com/ayangweb/EcoPaste",
+    "license": "Apache-2.0",
+    "notes": "EcoPaste keeps clipboard history and settings in %LOCALAPPDATA%\\com.ayangweb.eco-paste; uninstalling does not remove them.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ayangweb/EcoPaste/releases/download/v2.4.1/ecopaste-2.4.1-windows-x64.exe#/EcoPaste.exe",
+            "hash": "67a7590290a1584ea392f4bf923104988c73d011b59490455febf8765f32078c"
+        },
+        "arm64": {
+            "url": "https://github.com/ayangweb/EcoPaste/releases/download/v2.4.1/ecopaste-2.4.1-windows-arm64.exe#/EcoPaste.exe",
+            "hash": "b9c805be377118fa7739362edaa7c40a3c5d0127dd7aeb858c8b49ba418e4412"
+        }
+    },
+    "shortcuts": [
+        [
+            "EcoPaste.exe",
+            "EcoPaste"
+        ]
+    ],
+    "pre_uninstall": [
+        "if ($cmd -eq 'uninstall') {",
+        "    Get-Process -Name 'EcoPaste' -ErrorAction SilentlyContinue | Where-Object { $_.Path -like \"$scoopdir\\apps\\ecopaste\\*\" } | Stop-Process -Force -ErrorAction SilentlyContinue",
+        "    $runKey = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'",
+        "    $runName = 'com.ayangweb.eco-paste'",
+        "    $run = Get-ItemProperty -Path $runKey -Name $runName -ErrorAction SilentlyContinue",
+        "    if ($run -and $run.$runName -like \"*$scoopdir\\apps\\ecopaste\\*\") {",
+        "        Remove-ItemProperty -Path $runKey -Name $runName -ErrorAction SilentlyContinue",
+        "        Remove-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run' -Name $runName -ErrorAction SilentlyContinue",
+        "    }",
+        "    Get-ScheduledTask -TaskName 'EcoPasteAdmin-*' -ErrorAction SilentlyContinue | Where-Object { $_.Actions.Execute -like \"$scoopdir\\apps\\ecopaste\\*\" } | Unregister-ScheduledTask -Confirm:$false -ErrorAction SilentlyContinue",
+        "}"
+    ],
+    "checkver": {
+        "github": "https://github.com/ayangweb/EcoPaste"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ayangweb/EcoPaste/releases/download/v$version/ecopaste-$version-windows-x64.exe#/EcoPaste.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/ayangweb/EcoPaste/releases/download/v$version/ecopaste-$version-windows-arm64.exe#/EcoPaste.exe"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}
