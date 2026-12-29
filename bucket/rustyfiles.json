@@ -3,7 +3,7 @@
     "description": "File manager with tabs, dual panes, archive browsing and file previews.",
     "homepage": "https://github.com/gelenmedya/rustyfiles",
     "license": "MIT",
-    "notes": "Turn off 'Download updates automatically' in the rustyfiles settings and use 'scoop update rustyfiles' to update.",
+    "notes": "If you have existing settings, turn off 'Check for and download updates automatically' in rustyfiles. Use 'scoop update rustyfiles' to update.",
     "architecture": {
         "64bit": {
             "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-win-Portable.zip",
@@ -22,6 +22,15 @@
         ]
     ],
     "persist": "data",
+    "post_install": [
+        "# Let rustyfiles migrate existing settings and layouts on first launch.",
+        "$existing = Get-ChildItem -LiteralPath (Split-Path $dir) -Directory -Force | Where-Object {",
+        "    Test-Path -LiteralPath (Join-Path $_.FullName 'data\\settings.toml')",
+        "}",
+        "if (!$existing -and !(Test-Path -LiteralPath \"$env:APPDATA\\rustyfiles\")) {",
+        "    Set-Content -LiteralPath \"$dir\\data\\settings.toml\" -Value 'auto_update = false' -Encoding ASCII",
+        "}"
+    ],
     "checkver": "github",
     "autoupdate": {
         "architecture": {
