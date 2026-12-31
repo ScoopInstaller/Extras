@@ -1,19 +1,14 @@
 {
-    "version": "4.5.28.3936",
+    "version": "5.0.3.5430",
     "description": "A desktop customization tool",
     "homepage": "https://www.rainmeter.net",
     "license": "GPL-2.0-only",
-    "url": "https://github.com/rainmeter/rainmeter/releases/download/v4.5.28.3936/Rainmeter-4.5.28.exe",
-    "hash": "de6e010f8c28882bc28dcd8f319c899f34dfddec51e1e4dd4e7a23f68ebfe14d",
     "architecture": {
         "64bit": {
+            "url": "https://github.com/rainmeter/rainmeter/releases/download/v5.0.3.5430/Rainmeter-5.0.3.exe",
+            "hash": "345e43af764ce81d743894d0e9f6e618810cf4cd4b3879ec44f77268e7b42a5f",
             "installer": {
                 "script": "Expand-7zipArchive -Overwrite 'All' \"$dir\\$fname\" -Removal"
-            }
-        },
-        "32bit": {
-            "installer": {
-                "script": "Expand-7zipArchive -Overwrite 'Skip' \"$dir\\$fname\" -Removal"
             }
         }
     },
@@ -59,9 +54,15 @@
         ]
     ],
     "checkver": {
-        "github": "https://github.com/rainmeter/rainmeter"
+        "github": "https://api.github.com/repos/rainmeter/rainmeter/releases/latest",
+        "jsonpath": "$.assets[*].browser_download_url",
+        "regex": "download/v(?<version>[\\d.]+)/Rainmeter-(?<short>[\\d.]+)\\.exe"
     },
     "autoupdate": {
-        "url": "https://github.com/rainmeter/rainmeter/releases/download/v$version/Rainmeter-$matchHead.exe"
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/rainmeter/rainmeter/releases/download/v$version/Rainmeter-$matchShort.exe"
+            }
+        }
     }
 }
