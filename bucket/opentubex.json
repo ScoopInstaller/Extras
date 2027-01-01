@@ -1,0 +1,48 @@
+{
+    "version": "0.39.2-beta",
+    "description": "Private YouTube client",
+    "homepage": "https://opentubex.org/",
+    "license": "AGPL-3.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.39.2-beta/opentubex-0.39.2-beta-win-x64-portable.zip",
+            "hash": "5ad70234e182d471bc9f0ba88ec2b3b6eb13b6ee6793c3971c48a8121b35f8ad"
+        },
+        "arm64": {
+            "url": "https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.39.2-beta/opentubex-0.39.2-beta-win-arm64-portable.zip",
+            "hash": "5bb4476f5aee9210ba97ddce34f97585dbb679e5ba3c87fe85b2a973ee32f54f"
+        }
+    },
+    "pre_install": [
+        "# Run as an installed app, not in portable mode.",
+        "Remove-Item -LiteralPath \"$dir\\portable.marker\", \"$dir\\version.dll\", \"$dir\\.interposer\", \"$dir\\LANCommander.Interposer.LICENSE.txt\" -Recurse -Force -ErrorAction Ignore"
+    ],
+    "post_uninstall": [
+        "# Updates keep the old version directory, so only an uninstall removes the opentubex:// link registration.",
+        "$key = 'HKCU:\\Software\\Classes\\opentubex'",
+        "$command = (Get-ItemProperty -LiteralPath \"$key\\shell\\open\\command\" -ErrorAction Ignore).'(default)'",
+        "if (-not (Test-Path -LiteralPath $dir) -and $command -like \"*$([WildcardPattern]::Escape((Split-Path $dir)))\\*\") {",
+        "    Remove-Item -LiteralPath $key -Recurse -Force",
+        "}"
+    ],
+    "shortcuts": [
+        [
+            "OpenTubeX.exe",
+            "OpenTubeX"
+        ]
+    ],
+    "checkver": {
+        "github": "https://api.github.com/repos/OpenTubeX/OpenTubeX/releases/latest",
+        "regex": "v([\\w.-]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/OpenTubeX/OpenTubeX/releases/download/v$version/opentubex-$version-win-x64-portable.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/OpenTubeX/OpenTubeX/releases/download/v$version/opentubex-$version-win-arm64-portable.zip"
+            }
+        }
+    }
+}
