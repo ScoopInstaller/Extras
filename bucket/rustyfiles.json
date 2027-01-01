@@ -1,0 +1,45 @@
+{
+    "version": "1.3.5",
+    "description": "File manager with tabs, dual panes, archive browsing and file previews.",
+    "homepage": "https://github.com/gelenmedya/rustyfiles",
+    "license": "MIT",
+    "notes": "If you have existing settings, turn off 'Check for and download updates automatically' in rustyfiles. Use 'scoop update rustyfiles' to update.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-win-Portable.zip",
+            "hash": "36dd7a4bacb038250134dc4ae70440381e5509d9f772e8ca731f799dfd6b97da"
+        },
+        "arm64": {
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-win-arm64-Portable.zip",
+            "hash": "c75165cb80381c3c2fbc170d4e1815e11a19cc6afee1710a924da7678f4a16aa"
+        }
+    },
+    "bin": "rustyfiles.exe",
+    "shortcuts": [
+        [
+            "rustyfiles.exe",
+            "rustyfiles"
+        ]
+    ],
+    "persist": "data",
+    "post_install": [
+        "# Let rustyfiles migrate existing settings and layouts on first launch.",
+        "$existing = Get-ChildItem -LiteralPath (Split-Path $dir) -Directory -Force | Where-Object {",
+        "    Test-Path -LiteralPath (Join-Path $_.FullName 'data\\settings.toml')",
+        "}",
+        "if (!$existing -and !(Test-Path -LiteralPath \"$env:APPDATA\\rustyfiles\")) {",
+        "    Set-Content -LiteralPath \"$dir\\data\\settings.toml\" -Value 'auto_update = false' -Encoding ASCII",
+        "}"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v$version/rustyfiles-win-Portable.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v$version/rustyfiles-win-arm64-Portable.zip"
+            }
+        }
+    }
+}
