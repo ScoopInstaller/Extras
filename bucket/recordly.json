@@ -1,0 +1,40 @@
+{
+    "version": "2.0.0",
+    "description": "Open-source screen recorder and editor for walkthroughs, demos, product videos, and more.",
+    "homepage": "https://recordly.dev",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/webadderallorg/Recordly/releases/download/v2.0.0/Recordly-windows-x64.exe#/dl.7z",
+            "hash": "1f5ebfc2a6f5448f4266ebfd4c97f7f4eff14285140298b16aae9bc6519cc834",
+            "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\""
+        }
+    },
+    "post_install": [
+        "Remove-Item \"$dir\\`$*\" -Force -Recurse",
+        "# Disable built-in update mechanism to prevent conflicts with Scoop-managed updates",
+        "$yaml = \"$dir\\resources\\app-update.yml\"",
+        "(Get-Content $yaml -Encoding ASCII).replace('publishAutoUpdate: true', 'publishAutoUpdate: false') | Set-Content $yaml -Encoding ASCII"
+    ],
+    "bin": "Recordly.exe",
+    "shortcuts": [
+        [
+            "Recordly.exe",
+            "Recordly"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/webadderallorg/Recordly"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/webadderallorg/Recordly/releases/download/v$version/Recordly-windows-x64.exe#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt",
+            "regex": "$sha256\\s+$basename"
+        }
+    }
+}

@@ -1,0 +1,45 @@
+{
+    "version": "2.0.1",
+    "description": "Open source, end-to-end encrypted photo and video storage app.",
+    "homepage": "https://ente.io",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ente/photos-desktop/releases/download/v2.0.1/ente-2.0.1-x64.exe#/dl.7z",
+            "hash": "sha512:5e98b4cee98832a908e070e5d06daf285f7c1fc67e17a5ea4e77548702d5d51ca9c2a33f63125d030ce60ad23fc944e2af89394ed24559b368c3032c678757a5",
+            "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\""
+        },
+        "arm64": {
+            "url": "https://github.com/ente/photos-desktop/releases/download/v2.0.1/ente-2.0.1-arm64.exe#/dl.7z",
+            "hash": "sha512:664beec0925e91152641514996516d5b122e840a922e744abaf629ce27148e86b81bc12f889c3cf931d206d3e7e3551e959723c5acbe2c5241816512b3142e16",
+            "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-arm64.7z\" \"$dir\""
+        }
+    },
+    "post_install": [
+        "# app-update.yml removal disables the in-app updater, which conflicts with Scoop-managed updates (ente/ente#6397)",
+        "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*.exe\", \"$dir\\resources\\app-update.yml\" -Recurse -Force"
+    ],
+    "shortcuts": [
+        [
+            "ente.exe",
+            "Ente Photos"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/ente/photos-desktop"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ente/photos-desktop/releases/download/v$version/ente-$version-x64.exe#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://github.com/ente/photos-desktop/releases/download/v$version/ente-$version-arm64.exe#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/latest.yml",
+            "regex": "$basename\\s+sha512:\\s$base64"
+        }
+    }
+}

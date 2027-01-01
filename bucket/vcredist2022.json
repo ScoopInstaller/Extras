@@ -1,5 +1,5 @@
 {
-    "version": "14.50.35719.0",
+    "version": "14.52.37025.0",
     "description": "Microsoft Visual C++ Redistributable for Visual Studio 2015-2022",
     "homepage": "https://docs.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
     "license": {
@@ -7,22 +7,32 @@
         "url": "https://www.microsoft.com/en-us/legal/intellectualproperty/copyright/default.aspx"
     },
     "notes": "You can now remove this installer with 'scoop uninstall vcredist2022'",
-    "url": [
-        "https://aka.ms/vc14/vc_redist.x64.exe",
-        "https://aka.ms/vc14/vc_redist.x86.exe"
-    ],
-    "hash": [
-        "8995548dfffcde7c49987029c764355612ba6850ee09a7b6f0fddc85bdc5c280",
-        "e7267c1bdf9237c0b4a28cf027c382b97aa909934f84f1c92d3fb9f04173b33e"
-    ],
+    "architecture": {
+        "32bit": {
+            "url": "https://aka.ms/vc14/vc_redist.x86.exe",
+            "hash": "067b997e8e2d444eda6f5adce816fcab23154192c4c04f8eebb24b01a757f4bf"
+        },
+        "64bit": {
+            "url": [
+                "https://aka.ms/vc14/vc_redist.x86.exe",
+                "https://aka.ms/vc14/vc_redist.x64.exe"
+            ],
+            "hash": [
+                "067b997e8e2d444eda6f5adce816fcab23154192c4c04f8eebb24b01a757f4bf",
+                "7aca0477c32519e54d888102ecf02495c8c05f83d61858a73bf75958ddc29835"
+            ]
+        }
+    },
     "post_install": [
         "# For error codes, see https://docs.microsoft.com/en-us/windows/win32/msi/error-codes",
         "$ec = @{",
+        "    1633 = 'This installation package is not supported by this processor type';",
         "    1638 = 'This product is already installed';",
         "    3010 = 'A restart is required to complete the installation';",
         "}",
-        "Invoke-ExternalCommand -FilePath \"$dir\\vc_redist.x64.exe\" -ArgumentList '/fo', '/quiet', '/norestart' -ContinueExitCodes $ec -RunAs | Out-Null",
-        "Invoke-ExternalCommand -FilePath \"$dir\\vc_redist.x86.exe\" -ArgumentList '/fo', '/quiet', '/norestart' -ContinueExitCodes $ec -RunAs | Out-Null"
+        "Get-ChildItem \"$dir\\vc_redist.*.exe\" | ForEach-Object {",
+        "    Invoke-ExternalCommand -FilePath $_.FullName -ArgumentList '/fo', '/quiet', '/norestart' -ContinueExitCodes $ec -RunAs | Out-Null",
+        "}"
     ],
     "checkver": {
         "script": [
@@ -35,9 +45,16 @@
         "regex": "(.*)"
     },
     "autoupdate": {
-        "url": [
-            "https://aka.ms/vc14/vc_redist.x64.exe",
-            "https://aka.ms/vc14/vc_redist.x86.exe"
-        ]
+        "architecture": {
+            "32bit": {
+                "url": "https://aka.ms/vc14/vc_redist.x86.exe"
+            },
+            "64bit": {
+                "url": [
+                    "https://aka.ms/vc14/vc_redist.x86.exe",
+                    "https://aka.ms/vc14/vc_redist.x64.exe"
+                ]
+            }
+        }
     }
 }

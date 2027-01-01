@@ -1,5 +1,5 @@
 {
-    "version": "130.0.5847.92",
+    "version": "142.0.6098.63",
     "description": "A fast, secure, easy-to-use browser.",
     "homepage": "https://www.opera.com",
     "license": {
@@ -8,31 +8,28 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://get.geo.opera.com/pub/opera/desktop/130.0.5847.92/win/Opera_130.0.5847.92_Setup_x64.exe",
-            "hash": "6a809203cac36b1af422e84e817fada7ba1a0fb80102d2b10b45b602746b5ec7"
+            "url": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.63/win/Opera_142.0.6098.63_Setup_x64.exe",
+            "hash": "c23c35d10b1b41713309a02b00fc8de4c4acef3a58891579cbdb81ef7b5bef2a"
         },
         "32bit": {
-            "url": "https://get.geo.opera.com/pub/opera/desktop/130.0.5847.92/win/Opera_130.0.5847.92_Setup.exe",
-            "hash": "2743769702b10261c6ce7d1a2bd46d905d51fc7bce7462215d8dbff38e7ab5c0"
+            "url": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.63/win/Opera_142.0.6098.63_Setup.exe",
+            "hash": "02617788a44a896ef0582428c868e32b2874f436a0bd632e03bb6c29c0facfed"
         },
         "arm64": {
-            "url": "https://get.geo.opera.com/pub/opera/desktop/130.0.5847.92/win/Opera_130.0.5847.92_Setup_arm64.exe",
-            "hash": "62794bc2185d9e47a86f91667eecdb51e7b27f1adbfe3c2807430371f2459f0d"
+            "url": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.63/win/Opera_142.0.6098.63_Setup_arm64.exe",
+            "hash": "b42ce36428956eefcc70acc9965573433b92231c849b4563534d2e544e66439c"
         }
     },
     "installer": {
         "script": [
-            "Expand-7zipArchive -Path \"$dir\\$fname\" -DestinationPath $dir -Removal",
             "$version, 'autoupdate' | ForEach-Object { ensure \"$dir\\$_\" | Out-Null }",
+            "Expand-7zipArchive -Path \"$dir\\$fname\" -Switches '-x!*_list -xr!unins*' -Removal",
             "Move-Item -Path \"$dir\\opera_autoupdate*\" -Destination \"$dir\\autoupdate\" -Force",
-            "Remove-Item -Path \"$dir\\*\" -Include '*_list' -Force -ErrorAction SilentlyContinue",
             "$exclude_list = @('Assets', $version, 'autoupdate', 'Resources.pri', 'opera.visualelementsmanifest.xml')",
-            "Get-ChildItem -Path $dir | Where-Object { $exclude_list -notcontains $_.Name } | ForEach-Object {",
-            "    Move-Item -Path $_.FullName -Destination \"$dir\\$version\\$($_.Name)\" -Force -ErrorAction SilentlyContinue",
-            "}",
-            "Copy-Item -Path \"$dir\\$version\\opera.exe\" -Destination $dir",
-            "$cfg = @{ 'autoupdate'= $false; 'enable_stats' = $false; 'single_profile' = $true } | ConvertTo-Json -Depth 5",
-            "Set-Content -Path \"$dir\\installer_prefs.json\" -Value $cfg -Encoding ascii"
+            "Move-Item -Path \"$dir\\*\" -Destination \"$dir\\$version\" -Exclude $exclude_list -Force -ErrorAction SilentlyContinue",
+            "Copy-Item -Path \"$dir\\$version\\opera.exe\" -Destination $dir -Force",
+            "$cfg = @{ 'autoupdate' = $false; 'enable_stats' = $false; 'single_profile' = $true } | ConvertTo-Json -Depth 5 -Compress",
+            "Set-Content -Path \"$dir\\installer_prefs.json\" -Value $cfg -NoNewline -Encoding utf8"
         ]
     },
     "shortcuts": [

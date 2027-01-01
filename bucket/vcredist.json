@@ -1,5 +1,5 @@
 {
-    "version": "14.44.35211.0",
+    "version": "14.52.37025.0",
     "description": "Microsoft Visual C++ Redistributables bundle for all major versions",
     "homepage": "https://docs.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
     "license": {
@@ -14,27 +14,37 @@
         "extras/vcredist2012",
         "extras/vcredist2013"
     ],
-    "url": [
-        "https://aka.ms/vs/17/release/vc_redist.x64.exe",
-        "https://aka.ms/vs/17/release/vc_redist.x86.exe"
-    ],
-    "hash": [
-        "cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b",
-        "0c09f2611660441084ce0df425c51c11e147e6447963c3690f97e0b25c55ed64"
-    ],
+    "architecture": {
+        "32bit": {
+            "url": "https://aka.ms/vc14/vc_redist.x86.exe",
+            "hash": "067b997e8e2d444eda6f5adce816fcab23154192c4c04f8eebb24b01a757f4bf"
+        },
+        "64bit": {
+            "url": [
+                "https://aka.ms/vc14/vc_redist.x86.exe",
+                "https://aka.ms/vc14/vc_redist.x64.exe"
+            ],
+            "hash": [
+                "067b997e8e2d444eda6f5adce816fcab23154192c4c04f8eebb24b01a757f4bf",
+                "7aca0477c32519e54d888102ecf02495c8c05f83d61858a73bf75958ddc29835"
+            ]
+        }
+    },
     "post_install": [
         "# For error codes, see https://docs.microsoft.com/en-us/windows/win32/msi/error-codes",
         "$ec = @{",
+        "    1633 = 'This installation package is not supported by this processor type';",
         "    1638 = 'This product is already installed';",
         "    3010 = 'A restart is required to complete the installation';",
         "}",
-        "Invoke-ExternalCommand -FilePath \"$dir\\vc_redist.x64.exe\" -ArgumentList '/fo', '/quiet', '/norestart' -ContinueExitCodes $ec -RunAs | Out-Null",
-        "Invoke-ExternalCommand -FilePath \"$dir\\vc_redist.x86.exe\" -ArgumentList '/fo', '/quiet', '/norestart' -ContinueExitCodes $ec -RunAs | Out-Null"
+        "Get-ChildItem \"$dir\\vc_redist.*.exe\" | ForEach-Object {",
+        "    Invoke-ExternalCommand -FilePath $_.FullName -ArgumentList '/fo', '/quiet', '/norestart' -ContinueExitCodes $ec -RunAs | Out-Null",
+        "}"
     ],
     "checkver": {
         "script": [
             "# download 1 MB and extract version from the file itself",
-            "$wc = [System.Net.HttpWebRequest]::Create('https://aka.ms/vs/17/release/vc_redist.x64.exe')",
+            "$wc = [System.Net.HttpWebRequest]::Create('https://aka.ms/vc14/vc_redist.x64.exe')",
             "$wc.AddRange(0, 1000000)",
             "$sr = New-Object -TypeName System.IO.StreamReader -ArgumentList $wc.GetResponse().GetResponseStream()",
             "if ($sr.ReadToEnd() -match \"P\\x00r\\x00o\\x00d\\x00u\\x00c\\x00t\\x00V\\x00e\\x00r\\x00s\\x00i\\x00o\\x00n\\x00\\x00\\x00(?<version>.*?)\\x00\\x00\\x00D\") { return $Matches['version'].Replace(\"`0\", '') } else { return '' }"
@@ -42,9 +52,16 @@
         "regex": "(.*)"
     },
     "autoupdate": {
-        "url": [
-            "https://aka.ms/vs/17/release/vc_redist.x64.exe",
-            "https://aka.ms/vs/17/release/vc_redist.x86.exe"
-        ]
+        "architecture": {
+            "32bit": {
+                "url": "https://aka.ms/vc14/vc_redist.x86.exe"
+            },
+            "64bit": {
+                "url": [
+                    "https://aka.ms/vc14/vc_redist.x86.exe",
+                    "https://aka.ms/vc14/vc_redist.x64.exe"
+                ]
+            }
+        }
     }
 }

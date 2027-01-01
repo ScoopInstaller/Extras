@@ -1,5 +1,5 @@
 {
-    "version": "0.98.1",
+    "version": "0.103.3622.0",
     "description": "A set of utilities for power users to tune and streamline their Windows experience for greater productivity.",
     "homepage": "https://github.com/microsoft/PowerToys",
     "license": "MIT",
@@ -12,12 +12,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/microsoft/PowerToys/releases/download/v0.98.1/PowerToysUserSetup-0.98.1-x64.exe",
-            "hash": "fc417bf42d6497a87682286fb541d4fa789ef0e4a812571bc0c2e4d591e63caa"
+            "url": "https://github.com/microsoft/PowerToys/releases/download/v0.103.3622/PowerToysUserSetup-0.103.3622.0-x64.exe",
+            "hash": "f401c5fbe76ad0cae0245748773b60f38c0018b258909e068b7bae5064afe3d8"
         },
         "arm64": {
-            "url": "https://github.com/microsoft/PowerToys/releases/download/v0.98.1/PowerToysUserSetup-0.98.1-arm64.exe",
-            "hash": "dd9f1e0243a16adaa831f8e1119ae7394cb031b5b12401a0a243880f8f099545"
+            "url": "https://github.com/microsoft/PowerToys/releases/download/v0.103.3622/PowerToysUserSetup-0.103.3622.0-arm64.exe",
+            "hash": "88f250ccc2780e9ad062ad4d1bc37f8ec08d1e550df14f40f0a4fd58102b8ebd"
         }
     },
     "installer": {
@@ -30,7 +30,10 @@
             "} else {",
             "    Expand-MsiArchive \"$dir\\.tmp\\AttachedContainer\\PowerToysSetup.msi\" \"$dir\" -ExtractDir 'PowerToys'",
             "}",
-            "Remove-Item \"$dir\\.tmp\", \"$dir\\$fname\" -Force -Recurse"
+            "Remove-Item \"$dir\\.tmp\", \"$dir\\$fname\" -Force -Recurse",
+            "Get-Content \"$dir\\WinUI3Apps\\hardlinks.txt\" -ErrorAction Ignore | ForEach-Object {",
+            "    Copy-Item \"$dir\\$_\" \"$dir\\WinUI3Apps\\$_\" -Force",
+            "}"
         ]
     },
     "post_install": [
@@ -56,6 +59,12 @@
         "    Invoke-Expression -Command \"& `\"$dir\\install-context.ps1`\"\"",
         "}"
     ],
+    "shortcuts": [
+        [
+            "PowerToys.exe",
+            "PowerToys"
+        ]
+    ],
     "uninstaller": {
         "script": [
             "$regpath = 'HKCU:\\Software\\Classes\\powertoys'",
@@ -70,29 +79,19 @@
             "}"
         ]
     },
-    "shortcuts": [
-        [
-            "PowerToys.exe",
-            "PowerToys"
-        ]
-    ],
     "checkver": {
-        "url": "https://api.github.com/repos/microsoft/PowerToys/releases",
-        "jsonpath": "$[0].assets[*].browser_download_url",
-        "regex": "/releases/download/(?<tag>[\\w.]+)/PowerToysUserSetup-([\\d.]+)-x64\\.exe"
+        "github": "https://api.github.com/repos/microsoft/PowerToys/releases/latest",
+        "jsonpath": "$.assets[?(@.name =~ /PowerToysUserSetup/i)].browser_download_url",
+        "regex": "(?i)/PowerToysUserSetup-(\\d+(?:\\.\\d+)+)-"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/microsoft/PowerToys/releases/download/v$version/PowerToysUserSetup-$version-x64.exe"
+                "url": "https://github.com/microsoft/PowerToys/releases/download/v$matchHead/PowerToysUserSetup-$version-x64.exe"
             },
             "arm64": {
-                "url": "https://github.com/microsoft/PowerToys/releases/download/v$version/PowerToysUserSetup-$version-arm64.exe"
+                "url": "https://github.com/microsoft/PowerToys/releases/download/v$matchHead/PowerToysUserSetup-$version-arm64.exe"
             }
-        },
-        "hash": {
-            "url": "https://github.com/microsoft/PowerToys/releases/tag/v$version",
-            "regex": "(?sm)$basename.*?>$sha256<"
         }
     }
 }

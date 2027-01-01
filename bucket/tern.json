@@ -1,0 +1,49 @@
+{
+    "version": "1.0.8",
+    "description": "Rust-native terminal workspace with persistent daemon sessions and native blocks",
+    "homepage": "https://stencil.so/tern",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/stencil-hq/tern/releases/download/v1.0.8/Tern-1.0.8-windows-x86_64.zip",
+            "hash": "9f06729930caa77e3d3819980ae179d6e5f4c502860403134bb7dfd3d3fbfe7d"
+        },
+        "arm64": {
+            "url": "https://github.com/stencil-hq/tern/releases/download/v1.0.8/Tern-1.0.8-windows-arm64.zip",
+            "hash": "f1f0b14c7ec8f617ff0d5d9c77474015493fc3326ce9f320dd3c049b677ef952"
+        }
+    },
+    "extract_dir": "tern",
+    "post_install": [
+        "if (-not (Test-Path -LiteralPath \"$persist_dir\\data\\settings.json\" -PathType Leaf)) {",
+        "    @{ auto_update = $false } | ConvertTo-Json | Set-Content -LiteralPath \"$dir\\data\\settings.json\" -Force -Encoding ASCII",
+        "}"
+    ],
+    "bin": "tern.com",
+    "shortcuts": [
+        [
+            "tern.exe",
+            "Tern"
+        ]
+    ],
+    "env_set": {
+        "TERN_CONFIG_DIR": "$dir\\data"
+    },
+    "persist": "data",
+    "checkver": {
+        "github": "https://github.com/stencil-hq/tern"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/stencil-hq/tern/releases/download/v$version/Tern-$version-windows-x86_64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/stencil-hq/tern/releases/download/v$version/Tern-$version-windows-arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}

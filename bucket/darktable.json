@@ -1,15 +1,19 @@
 {
-    "version": "5.4.1",
+    "version": "5.8.0",
     "description": "Photography workflow application and raw developer. A virtual lighttable and darkroom for photographers.",
     "homepage": "https://www.darktable.org",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/darktable-org/darktable/releases/download/release-5.4.1/darktable-5.4.1-win64.exe#/dl.7z",
-            "hash": "df3b9f2f9f1375b9166c2fb2f1503455c3ceaa44c702b8a9144419e65e0cfdf9"
+            "url": "https://github.com/darktable-org/darktable/releases/download/release-5.8.0/darktable-5.8.0-win64.exe",
+            "hash": "0ae2931bd4b073a044d310b8d3e4b9499f772ab93b0c9b40fa7275ea6d0a5b89"
+        },
+        "arm64": {
+            "url": "https://github.com/darktable-org/darktable/releases/download/release-5.8.0/darktable-5.8.0-woa64.exe",
+            "hash": "55a95767c55f264ef8eb2166589a0f172ea790ff549f2ae6fdf90ad6e6f05f66"
         }
     },
-    "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninst*\" -Force -Recurse",
+    "innosetup": true,
     "bin": "bin\\darktable.exe",
     "shortcuts": [
         [
@@ -19,16 +23,20 @@
     ],
     "checkver": {
         "github": "https://github.com/darktable-org/darktable",
-        "regex": "/darktable-([\\d.]+)-win64"
+        "jsonpath": "$.assets[?(@.name =~ /win64/i)].browser_download_url",
+        "regex": "(?i)download/(?<tag>[^/]+)/darktable-([\\d.]+)-win64"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/darktable-org/darktable/releases/download/release-$matchHead/darktable-$version-win64.exe#/dl.7z",
-                "hash": {
-                    "url": "https://github.com/darktable-org/darktable/releases/tag/release-$matchHead"
-                }
+                "url": "https://github.com/darktable-org/darktable/releases/download/release-$matchHead/darktable-$version-win64.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/darktable-org/darktable/releases/download/release-$matchHead/darktable-$version-woa64.exe"
             }
+        },
+        "hash": {
+            "url": "https://github.com/darktable-org/darktable/releases/tag/release-$matchHead"
         }
     }
 }

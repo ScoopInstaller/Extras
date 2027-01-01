@@ -1,7 +1,7 @@
 {
-    "version": "0.6.9",
+    "version": "1.2.9",
     "description": "A modern lightweight database client built with Wails and React.",
-    "homepage": "https://github.com/Syngnat/GoNavi",
+    "homepage": "https://gonavi.org",
     "license": "Apache-2.0",
     "suggest": {
         "vcredist": "extras/vcredist2022",
@@ -9,28 +9,42 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Syngnat/GoNavi/releases/download/v0.6.9/GoNavi-0.6.9-Windows-Amd64.exe#/gonavi.exe",
-            "hash": "71aafe504b1a670171455d3d15934f3f28dc70436237fe759ff5e3a0546b23ba"
+            "url": "https://github.com/Syngnat/GoNavi/releases/download/v1.2.9/GoNavi-1.2.9-Windows-Amd64-Portable.zip",
+            "hash": "c215227f3faec58445bfe3fd0dbf9d7adc992f057add5c85762a48de7a45a844"
         },
         "arm64": {
-            "url": "https://github.com/Syngnat/GoNavi/releases/download/v0.6.9/GoNavi-0.6.9-Windows-Arm64.exe#/gonavi.exe",
-            "hash": "ffcb753459c4c43c1d8120aea0b66c7d10c4697cc37998c03858d454c053b9a1"
+            "url": "https://github.com/Syngnat/GoNavi/releases/download/v1.2.9/GoNavi-1.2.9-Windows-Arm64-Portable.zip",
+            "hash": "676cf63519621c310af2dd4ae49212ac3a930e0a9adfa9b502545cecc0c79a6d"
         }
     },
     "shortcuts": [
         [
-            "gonavi.exe",
+            "GoNavi.exe",
             "GoNavi"
         ]
     ],
-    "checkver": "github",
+    "post_install": [
+        "if (Test-Path $env:USERPROFILE\\.gonavi) {",
+        "    Write-Host \"`r`nMove config from non-portable version...\"",
+        "    Copy-Item -Path $env:USERPROFILE\\.gonavi\\* -Destination \"$persist_dir\\data\" -Force -Recurse -ErrorAction Stop | Out-Null",
+        "    Remove-Item $env:USERPROFILE\\.gonavi -Force -Recurse",
+        "}"
+    ],
+    "env_set": {
+        "GONAVI_DATA_ROOT": "$dir\\data",
+        "GONAVI_LOG_DIR": "$dir\\data\\logs"
+    },
+    "persist": "data",
+    "checkver": {
+        "github": "https://github.com/Syngnat/GoNavi"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Syngnat/GoNavi/releases/download/v$version/GoNavi-$version-Windows-Amd64.exe#/gonavi.exe"
+                "url": "https://github.com/Syngnat/GoNavi/releases/download/v$version/GoNavi-$version-Windows-Amd64-Portable.zip"
             },
             "arm64": {
-                "url": "https://github.com/Syngnat/GoNavi/releases/download/v$version/GoNavi-$version-Windows-Arm64.exe#/gonavi.exe"
+                "url": "https://github.com/Syngnat/GoNavi/releases/download/v$version/GoNavi-$version-Windows-Arm64-Portable.zip"
             }
         },
         "hash": {

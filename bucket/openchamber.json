@@ -1,0 +1,49 @@
+{
+    "version": "2.12.1",
+    "description": "Agentic Development Environment based on OpenCode AI agent",
+    "homepage": "https://openchamber.dev",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/openchamber/openchamber/releases/download/v2.12.1/OpenChamber-2.12.1-win-x64.exe#/dl.7z",
+            "hash": "sha512:89a6dd5af20840ddded1a8024ef5f08adbf8468423d15a78d5f5ec7f326947dec96ffc399b0290eb1ea840c304316358047576c0f44ad1532e8e32e5c4002ce8"
+        },
+        "arm64": {
+            "url": "https://github.com/openchamber/openchamber/releases/download/v2.12.1/OpenChamber-2.12.1-win-arm64.exe#/dl.7z",
+            "hash": "sha512:063b455a420cba745e242ddee7c1766fa6dd8a1b560bb37bd9561673c592713e3618521c1ce2f97cda31d036612db60de13ff09ead3a9b9fa9045771ba44657a"
+        }
+    },
+    "installer": {
+        "script": [
+            "Get-Item \"$dir\\`$PLUGINSDIR\\app-*.7z\" | Expand-7zipArchive -DestinationPath \"$dir\" -Removal",
+            "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Recurse -Force -ErrorAction SilentlyContinue"
+        ]
+    },
+    "shortcuts": [
+        [
+            "OpenChamber.exe",
+            "OpenChamber"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/openchamber/openchamber"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/openchamber/openchamber/releases/download/v$version/OpenChamber-$version-win-x64.exe#/dl.7z",
+                "hash": {
+                    "url": "$baseurl/latest.yml",
+                    "regex": "sha512:\\s+$base64"
+                }
+            },
+            "arm64": {
+                "url": "https://github.com/openchamber/openchamber/releases/download/v$version/OpenChamber-$version-win-arm64.exe#/dl.7z",
+                "hash": {
+                    "url": "$baseurl/latest-arm64.yml",
+                    "regex": "sha512:\\s+$base64"
+                }
+            }
+        }
+    }
+}

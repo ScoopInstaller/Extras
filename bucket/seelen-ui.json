@@ -1,28 +1,54 @@
 {
-    "version": "2.5.9",
+    "version": "2.9.0",
     "description": "Seelen UI is a fully customizable desktop environment for Windows 10/11.",
     "homepage": "https://seelen.io/apps/seelen-ui",
-    "license": "AGPL-3.0-or-later",
+    "license": {
+        "identifier": "AGPL-3.0-or-later",
+        "url": "https://github.com/eythaann/Seelen-UI/blob/HEAD/LICENSE"
+    },
+    "notes": [
+        "To register file associations, please execute the following command:",
+        "reg import \"$dir\\install-associations.reg\"",
+        "To register the URL protocol handler, please execute the following command:",
+        "reg import \"$dir\\register-url-handler.reg\""
+    ],
     "suggest": {
         "Microsoft Edge WebView2": "extras/webview2"
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/eythaann/Seelen-UI/releases/download/v2.5.9/Seelen.UI_2.5.9_x64-setup.exe#/dl.7z",
-            "hash": "67e6e16cb0d95a7f1dd29ec213481cc8643a6537eb2b5bd09a2b262388959d57"
+            "url": "https://github.com/eythaann/Seelen-UI/releases/download/v2.9.0/Seelen.UI_2.9.0_x64-setup.exe#/dl.7z",
+            "hash": "64a190d7be44426a95b900c524a15d71044957160a245300c9ee98e2ad2be906"
         },
         "arm64": {
-            "url": "https://github.com/eythaann/Seelen-UI/releases/download/v2.5.9/Seelen.UI_2.5.9_arm64-setup.exe#/dl.7z",
-            "hash": "cf7174c1cf3736efa5868fffb43fdd9d39fa0fc729bbab43040ea1f3a1f86d66"
+            "url": "https://github.com/eythaann/Seelen-UI/releases/download/v2.9.0/Seelen.UI_2.9.0_arm64-setup.exe#/dl.7z",
+            "hash": "2dff4f591bdd22ce654250ec8e6311a67aecf8bcf62c9354e20a4df5cc661771"
         }
     },
-    "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\" -Force -Recurse",
+    "pre_install": "'$*', 'uninst*' | ForEach-Object { Remove-Item -Path \"$dir\\$_\" -Recurse -Force -ErrorAction SilentlyContinue }",
+    "post_install": [
+        "$seelen_dir = $dir -replace '\\\\', '\\\\'",
+        "Get-ChildItem -Path \"$bucketsdir\\$bucket\\scripts\\$app\" -Filter '*.reg' -File | ForEach-Object {",
+        "    $content = Get-Content -Path $_.FullName -Encoding utf8",
+        "    if ($global) { $content = $content -replace 'HKEY_CURRENT_USER', 'HKEY_LOCAL_MACHINE' }",
+        "    $content -replace '{{seelen_dir}}', $seelen_dir | Set-Content -Path \"$dir\\$($_.Name)\" -Encoding unicode",
+        "}"
+    ],
     "shortcuts": [
         [
             "seelen-ui.exe",
             "Seelen UI"
         ]
     ],
+    "uninstaller": {
+        "script": [
+            "if ($cmd -ne 'uninstall') { return }",
+            "Get-ChildItem -Path $dir -Filter 'un*.reg' -File | ForEach-Object {",
+            "    $registry_file = '\"{0}\"' -f $_.FullName",
+            "    Start-Process -FilePath 'reg.exe' -ArgumentList @('import', $registry_file) -WindowStyle Hidden -Wait",
+            "}"
+        ]
+    },
     "checkver": {
         "github": "https://github.com/eythaann/Seelen-UI"
     },

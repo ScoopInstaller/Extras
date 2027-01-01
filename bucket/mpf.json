@@ -1,0 +1,39 @@
+{
+    "version": "4.0.0",
+    "description": "GUI for redumper/Aaru/DiscImageCreator.",
+    "homepage": "https://github.com/SabreTools/MPF",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/SabreTools/MPF/releases/download/4.0.0/MPF.UI_4.0.0_net11.0-windows_win-x64_release.zip",
+            "hash": "0c3e9441c9f5c654b2f37d73187f68cff1e9118fd8923877ebed9aa0ab45c89c"
+        },
+        "32bit": {
+            "url": "https://github.com/SabreTools/MPF/releases/download/4.0.0/MPF.UI_4.0.0_net11.0-windows_win-x86_release.zip",
+            "hash": "f437bc67065cc25065c5ce4e00bbfa9939098f9b380a5d04755fecf7c4c588a8"
+        }
+    },
+    "pre_install": "if (!(Test-Path \"$persist_dir\\config.json\")) { New-Item -Path \"$dir\\config.json\" -ItemType File | Out-Null }",
+    "shortcuts": [
+        [
+            "MPF.exe",
+            "Media Preservation Frontend (MPF)"
+        ]
+    ],
+    "persist": "config.json",
+    "checkver": {
+        "github": "https://api.github.com/repos/SabreTools/MPF/releases/latest",
+        "jsonpath": "$.assets[?(@.name =~ /MPF\\.UI/i)].browser_download_url",
+        "regex": "(?i)MPF\\.UI_([\\d.]+)_(?<dotnet>net[\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/SabreTools/MPF/releases/download/$version/MPF.UI_$version_$matchDotnet-windows_win-x64_release.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/SabreTools/MPF/releases/download/$version/MPF.UI_$version_$matchDotnet-windows_win-x86_release.zip"
+            }
+        }
+    }
+}

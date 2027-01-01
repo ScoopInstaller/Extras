@@ -1,0 +1,37 @@
+{
+    "version": "5.13.4.47406245",
+    "description": "A full-scenario AI workbench from Tencent.",
+    "homepage": "https://www.workbuddy.ai",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://www.workbuddy.ai/document/term"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://codebuddy-1328495429.cos.accelerate.myqcloud.com/workbuddy/saas/win32-x64-user/WorkBuddy-win32-x64-user-5.13.4.47406245-82cc282b.exe#/dl.7z",
+            "hash": "b4deae9d93027757ebb349c4aad7849b06cab8f8e78ccaa6bd02509cc23fac7e",
+            "pre_install": [
+                "$ver = [regex]::Match($version, '^\\d+\\.\\d+(?:\\.\\d+)?').Value",
+                "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" -ExtractDir \"versions\\$ver\" \"$dir\"",
+                "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Force -Recurse -ErrorAction Ignore"
+            ]
+        }
+    },
+    "shortcuts": [
+        [
+            "WorkBuddyAI-app.exe",
+            "WorkBuddyAI"
+        ]
+    ],
+    "checkver": {
+        "url": "https://www.workbuddy.ai/v2/update?platform=workbuddy-win32-x64-user",
+        "regex": "WorkBuddy-win32-x64-user-(?<version>\\d+(?:\\.\\d+)+)-(?<sha>[0-9a-f]+).exe"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://codebuddy-1328495429.cos.accelerate.myqcloud.com/workbuddy/saas/win32-x64-user/WorkBuddy-win32-x64-user-$version-$matchSha.exe#/dl.7z"
+            }
+        }
+    }
+}

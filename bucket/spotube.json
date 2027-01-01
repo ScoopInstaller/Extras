@@ -1,15 +1,20 @@
 {
-    "version": "5.1.1",
+    "version": "6.3.0",
     "description": "A lightweight free Spotify client, which handles playback manually, streams music using Youtube & no Spotify premium account is needed.",
     "homepage": "https://spotube.krtirtho.dev/",
     "license": "BSD-4-Clause",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/KRTirtho/spotube/releases/download/v5.1.1/Spotube-windows-x86_64-setup.exe",
-            "hash": "c3bb86e92316a399b1763f6bc5f414a1f0be54882a5b7524d8ee341790e45632"
+            "url": "https://github.com/KRTirtho/spotube/releases/download/v6.3.0/Spotube-windows-x86_64-setup.exe#/dl.7z",
+            "hash": "9628175f1213b6c6d63387749ce4360fa9eccdba409d51afa58df556593288ce"
         }
     },
-    "innosetup": true,
+    "installer": {
+        "script": [
+            "Get-Item \"$dir\\`$PLUGINSDIR\\app*.7z\" | Select-Object -First 1 | Expand-7zipArchive -DestinationPath $dir",
+            "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Force -Recurse -ErrorAction Ignore"
+        ]
+    },
     "shortcuts": [
         [
             "spotube.exe",
@@ -22,12 +27,8 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/KRTirtho/spotube/releases/download/v$version/Spotube-windows-x86_64-setup.exe"
+                "url": "https://github.com/KRTirtho/spotube/releases/download/v$version/Spotube-windows-x86_64-setup.exe#/dl.7z"
             }
-        },
-        "hash": {
-            "url": "$baseurl/RELEASE.sha256sum",
-            "regex": "$sha256\\s+\\./$basename"
         }
     }
 }

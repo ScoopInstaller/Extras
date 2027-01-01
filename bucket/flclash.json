@@ -1,12 +1,16 @@
 {
-    "version": "0.8.92",
+    "version": "0.9.7",
     "description": "A multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free.",
-    "homepage": "https://github.com/chen08209/FlClash",
-    "license": "GPL-3.0",
+    "homepage": "https://concord-net.github.io/FlClash/",
+    "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/chen08209/FlClash/releases/download/v0.8.92/FlClash-0.8.92-windows-amd64.zip",
-            "hash": "fc12d948efe7c62446f1f49032f9f36df5c1598a085a814c907f036533949645"
+            "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-amd64-portable.zip",
+            "hash": "701ecf2e6e26b3eb703f1adc32283a72319a1f7b1a24f49857794c94a667edad"
+        },
+        "arm64": {
+            "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-arm64-portable.zip",
+            "hash": "893e1340450c64c6a9a09e25817e1fd4dbf1f2ac9d8b57559913abea644f261d"
         }
     },
     "shortcuts": [
@@ -15,15 +19,28 @@
             "FlClash"
         ]
     ],
-    "checkver": "github",
+    "uninstaller": {
+        "script": [
+            "if (-not (Get-Service -Name \"FlClashHelperService\" -ErrorAction SilentlyContinue)) { return }",
+            "Write-Host \"`nInstallation of `'FlClashHelperService`' detected, it may suspend scoop uninstallation or cleanup process.\" -ForegroundColor DarkYellow",
+            "Write-Host \"In this case, open the updated app before cleanup or run following command with administrator privilege:\" -ForegroundColor DarkYellow",
+            "Write-Host \"sc.exe stop FlClashHelperService | Out-Null; sc.exe delete FlClashHelperService | Out-Null\" -ForegroundColor DarkYellow"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/concord-net/FlClash"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/chen08209/FlClash/releases/download/v$version/FlClash-$version-windows-amd64.zip"
+                "url": "https://github.com/concord-net/FlClash/releases/download/v$version/FlClash-$version-windows-amd64-portable.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/concord-net/FlClash/releases/download/v$version/FlClash-$version-windows-arm64-portable.zip"
             }
         },
         "hash": {
-            "url": "$url.sha256"
+            "url": "$baseurl/FlClash-$version-SHA256SUMS"
         }
     }
 }

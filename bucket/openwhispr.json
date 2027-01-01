@@ -1,0 +1,34 @@
+{
+    "version": "1.12.8",
+    "description": "Voice-to-text dictation app with local and cloud models",
+    "homepage": "https://openwhispr.com",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/OpenWhispr/openwhispr/releases/download/v1.12.8/OpenWhispr-Setup-1.12.8.exe#/dl.7z",
+            "hash": "sha512:bd347ca3ebd85f5640c19a9c7bcd4378f9516de13b8d20493c5d86184f7a35ba47f92367cf4b07541008a6bc0fbc4987d5772d3e2edebb92a248f3d9c11e4403",
+            "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\""
+        }
+    },
+    "post_install": "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Recurse -Force",
+    "shortcuts": [
+        [
+            "OpenWhispr.exe",
+            "OpenWhispr"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/OpenWhispr/openwhispr"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/OpenWhispr/openwhispr/releases/download/v$version/OpenWhispr-Setup-$version.exe#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/latest.yml",
+            "regex": "(?sm)$basename.*?sha512:\\s+$base64"
+        }
+    }
+}

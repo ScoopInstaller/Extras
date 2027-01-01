@@ -1,0 +1,38 @@
+{
+    "version": "1.10.2",
+    "description": "Open-source application firewall and network observer with Sigma rules",
+    "homepage": "https://aixisstudio.github.io/Snitch/",
+    "license": "AGPL-3.0-or-later",
+    "notes": [
+        "Snitch requires Npcap for packet capture on Windows.",
+        "Download Npcap: https://npcap.com/#download"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/aiXisStudio/Snitch/releases/download/v1.10.2/Snitch-Setup-windows.exe#/dl.7z",
+            "hash": "sha512:1aee0bd3627171728c3a9939e895efee8c1d620b2406d22f834dcb0db7ced139e045ae26f5e1fa27aba3fee01ff06eaba564d01dd285a925b2ed805979856a94",
+            "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\""
+        }
+    },
+    "post_install": "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Recurse",
+    "shortcuts": [
+        [
+            "Snitch.exe",
+            "Snitch"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/aiXisStudio/Snitch"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/aiXisStudio/Snitch/releases/download/v$version/Snitch-Setup-windows.exe#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/latest.yml",
+            "regex": "sha512:\\s+$base64"
+        }
+    }
+}
