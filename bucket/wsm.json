@@ -1,0 +1,67 @@
+{
+    "version": "0.3.0",
+    "description": "Windows Subsystem for macOS. Run Mac apps in their own windows on Windows.",
+    "homepage": "https://github.com/mxhm11cr/WSM",
+    "license": "Apache-2.0",
+    "notes": [
+        "WSM requires hardware virtualization and the 'Windows Hypervisor Platform' Windows feature.",
+        "Update WSM with 'scoop update wsm' instead of WSM's built-in updater.",
+        "The runtime folders are persisted by Scoop, so 'Choose storage location' is not available,",
+        "and a runtime linked with 'Open an existing runtime' has to be opened again after each update."
+    ],
+    "suggest": {
+        "Microsoft Edge WebView2": "extras/webview2",
+        "vcredist": "extras/vcredist2022"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/mxhm11cr/WSM/releases/download/v0.3.0/WSM-0.3.0-win64.zip",
+            "hash": "6c096aaa10e060d50a0a7581fa786d45355d20056b3bf8114032687dd40bdc82",
+            "extract_dir": "WSM-0.3.0-win64"
+        }
+    },
+    "post_install": [
+        "$script = \"$bucketsdir\\$bucket\\scripts\\$app\\uninstall-integration.ps1\"",
+        "if (Test-Path -LiteralPath $script) { Copy-Item -LiteralPath $script -Destination \"$dir\\\" -Force }"
+    ],
+    "bin": "bin\\wsm.exe",
+    "shortcuts": [
+        [
+            "bin\\WsmManager.exe",
+            "WSM"
+        ]
+    ],
+    "persist": [
+        "cache\\reims-util",
+        "cache\\tmp",
+        "cache\\webview2",
+        "fs",
+        "logs",
+        "runtime\\apps",
+        "runtime\\config",
+        "runtime\\reims-ctl\\installers",
+        "runtime\\reims-ctl\\vms",
+        "runtime\\shared",
+        "runtime\\templates"
+    ],
+    "uninstaller": {
+        "script": [
+            "$script = \"$dir\\uninstall-integration.ps1\"",
+            "if ($cmd -eq 'uninstall' -and (Test-Path -LiteralPath $script)) { & $script $dir }"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/mxhm11cr/WSM"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/mxhm11cr/WSM/releases/download/v$version/WSM-$version-win64.zip",
+                "extract_dir": "WSM-$version-win64"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}
