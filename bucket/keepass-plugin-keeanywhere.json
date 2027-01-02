@@ -3,18 +3,32 @@
     "description": "KeePass plugin that provides access to cloud storage providers (cloud drives).",
     "homepage": "https://github.com/Kyrodan/KeeAnywhere",
     "license": "MIT",
-    "notes": "Amazon Drive: Due to unclear Amazon Policy this Provider may stop working at any time. Please do not rely on this functionality!",
+    "notes": "Close KeePass before updating or uninstalling KeeAnywhere: the plugin's DLLs are locked while KeePass is running.",
     "depends": "extras/keepass",
-    "url": "https://github.com/Kyrodan/KeeAnywhere/releases/download/v2.4.0/KeeAnywhere-2.4.0.plgx#/KeeAnywhere.plgx",
-    "hash": "95f84b138bdcb11b20de639078cb25e97e43bedd16c667bc67c05bbdece1766c",
+    "url": "https://github.com/Kyrodan/KeeAnywhere/releases/download/v2.4.0/KeeAnywhere-2.4.0.zip",
+    "hash": "48f2d074c9280eda083b58afbad9011fd33ad5a29d2cab861f63334b76b3af1c",
     "installer": {
-        "script": "Copy-Item \"$dir\\KeeAnywhere.plgx\" \"$(appdir keepass $global)\\current\\Plugins\" -Force"
+        "script": [
+            "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+            "# the DLLs of a loaded plugin are locked; a missing folder (e.g. update from the PLGX) can be installed while KeePass is running",
+            "if ((Test-Path \"$plugins\\KeeAnywhere\") -and (Get-Process KeePass -ErrorAction Ignore)) { abort 'KeePass is running. Close it and try again.' }",
+            "if (Test-Path \"$plugins\\KeeAnywhere.plgx\") { Remove-Item \"$plugins\\KeeAnywhere.plgx\" -Force -ErrorAction Stop }",
+            "if (Test-Path \"$plugins\\KeeAnywhere\") { Remove-Item \"$plugins\\KeeAnywhere\" -Recurse -Force -ErrorAction Stop }",
+            "New-Item \"$plugins\\KeeAnywhere\" -ItemType Directory -ErrorAction Stop | Out-Null",
+            "Copy-Item \"$dir\\*\" \"$plugins\\KeeAnywhere\" -Recurse -Force -ErrorAction Stop"
+        ]
     },
     "uninstaller": {
-        "script": "Remove-Item \"$(appdir keepass $global)\\current\\Plugins\\KeeAnywhere.plgx\""
+        "script": [
+            "$plugins = \"$(appdir keepass $global)\\current\\Plugins\"",
+            "if (Test-Path \"$plugins\\KeeAnywhere\") {",
+            "    if (Get-Process KeePass -ErrorAction Ignore) { abort 'KeePass is running. Close it and try again.' }",
+            "    Remove-Item \"$plugins\\KeeAnywhere\" -Recurse -Force -ErrorAction Stop",
+            "}"
+        ]
     },
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/Kyrodan/KeeAnywhere/releases/download/v$version/KeeAnywhere-$version.plgx#/KeeAnywhere.plgx"
+        "url": "https://github.com/Kyrodan/KeeAnywhere/releases/download/v$version/KeeAnywhere-$version.zip"
     }
 }
