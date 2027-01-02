@@ -1,0 +1,82 @@
+{
+    "version": "3.37.16",
+    "description": "The AI Code Editor (Formerly known as Cursor).",
+    "homepage": "https://grok.com/product/build",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://cursor.com/terms-of-service"
+    },
+    "notes": [
+        "If you are migrating from 'extras/cursor', close the app and replace the persisted data folder at:",
+        "  \"$persist_dir\\data\"",
+        "with the 'data' folder from your previous 'cursor' persist directory, then run 'scoop update -f grok-build' to update extension paths in 'extensions.json'."
+    ],
+    "innosetup": true,
+    "architecture": {
+        "64bit": {
+            "url": "https://downloads.cursor.com/production/b7b4243f6016b72ab537fdd4a5a646f1efb5997d/win32/x64/user-setup/GrokBuildUserSetup-x64-3.37.16.exe",
+            "hash": "47dd068b65c625c43e3abeb4341db3c043202facb28f3410af0588314f4bf23b"
+        },
+        "arm64": {
+            "url": "https://downloads.cursor.com/production/b7b4243f6016b72ab537fdd4a5a646f1efb5997d/win32/arm64/user-setup/GrokBuildUserSetup-arm64-3.37.16.exe",
+            "hash": "76e64eead17a7eebf2df24c6d25b324e44d1e42f8e3630c2638aaf3d59bd46e3"
+        }
+    },
+    "extract_dir": "{code_GetDestDir}",
+    "post_install": [
+        "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Recurse",
+        "if (!(Test-Path \"$dir\\data\\extensions\") -and (Test-Path \"$env:USERPROFILE\\.cursor\\extensions\")) {",
+        "    info '[Portable Mode] Copying extensions...'",
+        "    Copy-Item \"$env:USERPROFILE\\.cursor\\extensions\" \"$dir\\data\" -Recurse",
+        "}",
+        "if (!(Test-Path \"$dir\\data\\user-data\") -and (Test-Path \"$env:AppData\\Cursor\")) {",
+        "    info '[Portable Mode] Copying user data...'",
+        "    Copy-Item \"$env:AppData\\Cursor\" \"$dir\\data\\user-data\" -Recurse",
+        "}",
+        "$extensions_file = \"$dir\\data\\extensions\\extensions.json\"",
+        "if ((Test-Path \"$extensions_file\")) {",
+        "    info 'Adjusting path in extensions file...'",
+        "    (Get-Content \"$extensions_file\") -replace '(?<=apps(?:/|\\\\\\\\))(?:cursor|grok-build)(?<sep>/|\\\\\\\\)[^/\\\\\"]+(?=(?:/|\\\\\\\\)data(?:/|\\\\\\\\)extensions)', \"grok-build`${sep}$version\" | Set-Content \"$extensions_file\"",
+        "}",
+        "$product_path = \"$dir\\resources\\app\\product.json\"",
+        "$product_text = [System.IO.File]::ReadAllText($product_path)",
+        "$product_patched = [regex]::Replace($product_text, ',\\s*\\r?\\n\\s*\"target\"\\s*:\\s*\"user\"(?=\\s*\\r?\\n\\})', '')",
+        "if ($product_patched -ne $product_text) {",
+        "    info '[Portable Mode] Removing \"target\" from product.json...'",
+        "    [System.IO.File]::WriteAllText($product_path, $product_patched, (New-Object System.Text.UTF8Encoding($false)))",
+        "} elseif (($product_text | ConvertFrom-Json).PSObject.Properties.Name -contains 'target') {",
+        "    warn 'Portable mode is not enabled: unexpected product.json layout.'",
+        "}",
+        "$argv_file = \"$dir\\data\\argv.json\"",
+        "if (!(Test-Path $argv_file) -and (Test-Path \"$env:USERPROFILE\\.cursor\\argv.json\")) {",
+        "    info '[Portable Mode] Copying argv.json...'",
+        "    Copy-Item \"$env:USERPROFILE\\.cursor\\argv.json\" $argv_file",
+        "}"
+    ],
+    "bin": [
+        "resources\\app\\bin\\grok-build.cmd",
+        "resources\\app\\bin\\cursor.cmd"
+    ],
+    "shortcuts": [
+        [
+            "Cursor.exe",
+            "Grok Build"
+        ]
+    ],
+    "persist": "data",
+    "checkver": {
+        "url": "https://cursor.com/api/download?platform=win32-x64-user&releaseTrack=stable",
+        "jsonpath": "$.downloadUrl",
+        "regex": "production/(?<Code>[\\w]+)/win32/x64/user-setup/GrokBuildUserSetup-x64-([\\d.]+)\\.exe"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://downloads.cursor.com/production/$matchCode/win32/x64/user-setup/GrokBuildUserSetup-x64-$version.exe"
+            },
+            "arm64": {
+                "url": "https://downloads.cursor.com/production/$matchCode/win32/arm64/user-setup/GrokBuildUserSetup-arm64-$version.exe"
+            }
+        }
+    }
+}
