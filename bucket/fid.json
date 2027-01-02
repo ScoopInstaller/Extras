@@ -1,0 +1,30 @@
+{
+    "version": "0.8.8-unstable",
+    "description": "Self-hosting systems programming language. The compiler writes executables directly: no LLVM, assembler, or linker. Includes interpreter, test runner, formatter, linter, debugger, and language server in one binary.",
+    "homepage": "https://fid-lang.org",
+    "license": "MIT",
+    "notes": [
+        "The upstream NSIS installer writes machine-wide registry keys and updates the system PATH, so this package requires an elevated shell.",
+        "After installing, open a new shell so the fid command is on PATH."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/pledgeandgrow/fid/releases/download/v0.8.8-unstable/Fid-Setup-0.8.8.exe",
+            "hash": "8f3a8783408c3ed38c3b0bc7b52455c88d0f342aede30c911800a49067d13470",
+            "pre_install": [
+                "if (!(is_admin)) { error \"$app requires admin rights to $cmd\"; break }"
+            ],
+            "installer": {
+                "script": "Start-Process -FilePath \"$dir\\Fid-Setup-0.8.8.exe\" -ArgumentList '/S', \"/D=$dir\\Fid\" -Wait"
+            },
+            "post_install": [
+                "Remove-Item \"$dir\\Fid-Setup-0.8.8.exe\" -Force"
+            ],
+            "bin": "Fid\\fid.exe"
+        }
+    },
+    "checkver": {
+        "url": "https://github.com/pledgeandgrow/fid/releases",
+        "regex": "releases/tag/v([\\d.]+-unstable)"
+    }
+}
