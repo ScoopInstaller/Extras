@@ -16,6 +16,17 @@
             "hash": "ed189eb96aae25ed312e8a3b2867af135db37431e31653356d42923d615b1ffa"
         }
     },
+    "pre_install": [
+        "if (!(Test-Path -LiteralPath \"$persist_dir\\wox-user\")) {",
+        "    $location = \"$env:USERPROFILE\\.wox\\.userdata.location\"",
+        "    $current = if (Test-Path -LiteralPath $location) { (Get-Content -LiteralPath $location -Raw -Encoding UTF8).Trim() } else { \"$env:USERPROFILE\\.wox\\wox-user\" }",
+        "    if ($current -and (Test-Path -LiteralPath $current)) {",
+        "        Copy-Item -LiteralPath $current \"$dir\\wox-user\" -Recurse",
+        "    } else {",
+        "        New-Item \"$dir\\wox-user\" -ItemType Directory | Out-Null",
+        "    }",
+        "}"
+    ],
     "bin": "wox.exe",
     "shortcuts": [
         [
@@ -23,6 +34,7 @@
             "Wox"
         ]
     ],
+    "persist": "wox-user",
     "checkver": {
         "github": "https://api.github.com/repos/Wox-launcher/Wox/releases",
         "jsonpath": "$[?(@.prerelease == false)].html_url",
