@@ -1,0 +1,36 @@
+{
+    "version": "2.2.3",
+    "description": "Privacy-first AI meeting assistant — records, transcribes, and summarises meetings locally",
+    "homepage": "https://clearminutes.app",
+    "license": "Proprietary",
+    "url": "https://releases.clearminutes.app/v2.2.3/clearminutes-v2.2.3-x86_64-pc-windows-msvc.exe#/dl.7z",
+    "hash": "sha256:67253f1e78449782163d4e376827bbb17903beadf2885b78723ba88eacd34047",
+    "pre_install": [
+        "# NSIS installers extract to a subdirectory when opened with 7z.",
+        "# Flatten: move contents of the first subdirectory into $dir.",
+        "$subdir = Get-ChildItem -Path \"$dir\" -Directory | Select-Object -First 1",
+        "if ($subdir) {",
+        "    Get-ChildItem -Path $subdir.FullName -Force | Move-Item -Destination \"$dir\" -Force",
+        "    Remove-Item -Path $subdir.FullName -Recurse -Force",
+        "}"
+    ],
+    "bin": "clearminutes.exe",
+    "shortcuts": [
+        [
+            "clearminutes.exe",
+            "Clearminutes"
+        ]
+    ],
+    "notes": "Data is stored in %APPDATA%\\co.uk.devbytes.clearminutes — not in the Scoop directory.",
+    "checkver": {
+        "url": "https://releases.clearminutes.app/latest.json",
+        "jsonpath": "$.version"
+    },
+    "autoupdate": {
+        "url": "https://releases.clearminutes.app/v$version/clearminutes-v$version-x86_64-pc-windows-msvc.exe#/dl.7z",
+        "hash": {
+            "url": "https://releases.clearminutes.app/v$version/clearminutes-v$version-x86_64-pc-windows-msvc.exe.sha256",
+            "regex": "^([a-fA-F0-9]+)"
+        }
+    }
+}
