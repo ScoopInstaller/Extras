@@ -36,11 +36,14 @@
 
 if ($PSVersionTable.PSVersion.Major -ge 6) { Import-Module Appx -UseWindowsPowershell 3>$null }
 
-@(
+$packages = @(
     'ImageResizerContextMenu'
     'PowerRenameContextMenu'
-    'CommandPalette'
-) | ForEach-Object {
+)
+# Removing Command Palette deletes its settings, so keep it during 'scoop update'
+if ($cmd -ne 'update') { $packages += 'CommandPalette' }
+
+$packages | ForEach-Object {
     $likeName = $_
     Get-AppxPackage |
     Where-Object { $_.PackageFullName -like "*$likeName*" } |
