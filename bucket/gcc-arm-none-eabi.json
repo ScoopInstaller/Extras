@@ -1,22 +1,35 @@
 {
-    "version": "15.2.rel1",
+    "version": "16.2.rel1",
     "description": "Pre-built GNU Toolchain for the Arm Architecture",
-    "homepage": "https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain",
+    "homepage": "https://gitlab.arm.com/tooling/gnu-toolchains-for-arm",
     "license": "GPL-3.0-only",
-    "url": "https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-mingw-w64-i686-arm-none-eabi.zip",
-    "hash": "b40db54536d2fdf0ff21f4316b56c1fc4d3b782b792c5b298bcbeaf5eccedb96",
+    "architecture": {
+        "64bit": {
+            "url": "https://gitlab.arm.com/api/v4/projects/tooling%2Fgnu-toolchains-for-arm/packages/generic/gnu-toolchain/16.2.rel1/arm-gnu-toolchain-16.2.rel1-mingw-w64-x86_64-arm-none-eabi.zip",
+            "hash": "0e6e7ee43b38a3a108c4afd37b0418d28688e5b85a79b6b0bde60154717087a1"
+        }
+    },
     "env_add_path": "bin",
     "env_set": {
         "TL_PATH": "$dir\\bin"
     },
     "checkver": {
-        "url": "https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads",
-        "regex": "arm-gnu-toolchain-([\\d.]+(rel\\d+)?)-mingw-w64-i686-arm-none-eabi.zip"
+        "regex": "(?i)releases/([\\d.]+rel\\d+)",
+        "reverse": "true",
+        "script": [
+            "$r = git -c http.sslBackend=openssl ls-remote --heads https://gitlab.arm.com/tooling/gnu-toolchains-for-arm.git 'refs/heads/releases/*';",
+            "if (-not $r) { $r = git ls-remote --heads https://gitlab.arm.com/tooling/gnu-toolchains-for-arm.git 'refs/heads/releases/*' }",
+            "$r"
+        ]
     },
     "autoupdate": {
-        "url": "https://developer.arm.com/-/media/Files/downloads/gnu/$version/binrel/arm-gnu-toolchain-$version-mingw-w64-i686-arm-none-eabi.zip",
-        "hash": {
-            "url": "$url.sha256asc"
+        "architecture": {
+            "64bit": {
+                "url": "https://gitlab.arm.com/api/v4/projects/tooling%2Fgnu-toolchains-for-arm/packages/generic/gnu-toolchain/$version/arm-gnu-toolchain-$version-mingw-w64-x86_64-arm-none-eabi.zip",
+                "hash": {
+                    "url": "$url.sha256asc"
+                }
+            }
         }
     }
 }
